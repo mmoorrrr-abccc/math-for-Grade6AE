@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math for Grade 6 - MR. Mohamed Elsayed</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Segoe+UI:wght@400;700;900&display=swap');
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #001133, #002244, #003366); 
+            color: #FFD700; 
+            min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .app-container {
+            width: 100%; 
+            height: 100vh;
+            background: rgba(0, 17, 51, 0.95);
+            color: #fff; 
+            position: relative; 
+            overflow-y: auto; overflow-x: hidden;
+            display: flex; flex-direction: column;
+            border: 3px solid #FFD700;
+        }
+
+        .lang-toggle {
+            position: fixed; bottom: 15px; left: 15px; top: auto; z-index: 1000;
+            background: rgba(0,0,0,0.7); color: #FFD700; border: 2px solid #FFD700;
+            padding: 10px 20px; border-radius: 25px; cursor: pointer;
+            font-weight: bold; font-size: 1.2rem; transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        [dir="ltr"] .lang-toggle { left: auto; right: 15px; bottom: 15px; top: auto; }
+        .lang-toggle:hover { background: #FFD700; color: #001133; }
+
+        .screen { 
+            display: none; 
+            width: 100%; 
+            height: 100vh;
+            animation: fadeIn 0.5s ease-in-out; 
+            flex: 1; 
+        }
+        .active-screen { display: flex; flex-direction: column; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ================= شاشة الدخول ================= */
+        #screen-login {
+            background: url('mr.PNG') center center / cover no-repeat;
+            position: relative;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        #screen-login::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(0,17,51,0.95) 0%, rgba(0,17,51,0.7) 40%, transparent 100%);
+            z-index: 1;
+        }
+
+        .login-box { 
+            text-align: center; 
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px 20px;
+        }
+        
+        .login-title {
+            color: #00ff88;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            direction: ltr;
+        }
+        
+        .login-subtitle {
+            color: #FFD700;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .login-input { 
+            width: 100%; 
+            max-width: 320px; 
+            padding: 18px 25px; 
+            font-size: 1.3rem; 
+            text-align: center; 
+            border: 3px solid #00ff88; 
+            border-radius: 50px; 
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.6); 
+            color: #fff; 
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        .login-input::placeholder { color: rgba(255,255,255,0.6); }
+        .login-input:focus { outline: none; box-shadow: 0 0 20px rgba(0,255,136,0.6); border-color: #FFD700; }
+        
+        .btn-main {
+            background: linear-gradient(45deg, #FFD700, #FFA500); 
+            color: #001133; 
+            font-size: 1.4rem; 
+            font-weight: 900; 
+            padding: 15px 50px; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer;
+            transition: all 0.3s; 
+            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(255,215,0,0.7); }
+        .btn-main:active { transform: scale(0.95); }
+        .error-msg { color: #ff4444; font-weight: bold; margin-top: 15px; display: none; font-size: 1.1rem; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 10px; }
+
+        /* ================= شاشة الفيديو ================= */
+        #screen-intro {
+            background: #000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .video-container { 
+            width: 100%; 
+            height: 100vh;
+            position: relative;
+            background: #000;
+        }
+        
+        video { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain;
+            display: block;
+        }
+        
+        .skip-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ================= القائمة ================= */
+        #screen-menu {
+            padding: 80px 10px 30px;
+            overflow-y: auto;
+        }
+        
+        .menu-header { text-align: center; margin-bottom: 20px; }
+        .menu-header h2 { color: #FFD700; font-size: clamp(1.4rem, 4vw, 2.2rem); text-shadow: 0 0 10px rgba(255,215,0,0.3); }
+        
+        .grid-menu { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 10px; 
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .training-btn {
+            background: linear-gradient(145deg, #002244, #003366);
+            color: #FFD700; 
+            border: 2px solid #FFD700; 
+            padding: 15px 5px; 
+            font-size: clamp(0.85rem, 2.5vw, 1.2rem); 
+            font-weight: 900;
+            border-radius: 12px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .training-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(255,215,0,0.4); }
+
+        /* ================= شاشة الأسئلة ================= */
+        #screen-quiz {
+            padding: 70px 15px 20px;
+            overflow-y: auto;
+        }
+        
+        .top-bar { 
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: rgba(0,17,51,0.98);
+            border-bottom: 2px solid #FFD700;
+            padding: 12px 15px; 
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-btn { 
+            background: linear-gradient(145deg, #ff4d4d, #cc0000);
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 1rem;
+            box-shadow: 0 3px 10px rgba(255,0,0,0.3);
+        }
+        
+        .score-display { 
+            font-weight: 900; 
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem); 
+            color: #001133; 
+            background: linear-gradient(145deg, #FFD700, #FFA500); 
+            padding: 8px 15px; 
+            border-radius: 25px; 
+            box-shadow: 0 3px 10px rgba(255,215,0,0.3);
+        }
+        
+        .question-box { 
+            background: linear-gradient(145deg, #002244, #003366);
+            border: 3px solid #FFD700; 
+            padding: 25px 20px; 
+            border-radius: 20px; 
+            margin-bottom: 20px; 
+            font-size: clamp(1.2rem, 4vw, 1.7rem); 
+            font-weight: bold; 
+            color: #fff; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            line-height: 1.8;
+            text-align: center;
+        }
+        
+        [dir="ltr"] .question-box { text-align: left; }
+        
+        .options-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 12px; 
+            margin-bottom: 20px;
+        }
+        [dir="ltr"] .options-grid { direction: ltr; }
+        
+        .opt-btn { 
+            background: linear-gradient(145deg, #ffffff, #e0e0e0);
+            border: 3px solid #5577AA; 
+            padding: 15px 10px; 
+            font-size: clamp(1rem, 3vw, 1.4rem); 
+            font-weight: 900; 
+            color: #000; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        [dir="rtl"] .opt-btn { direction: rtl; text-align: right; }
+        [dir="ltr"] .opt-btn { direction: ltr; text-align: left; unicode-bidi: embed; }
+
+        .opt-btn:hover { background: #e0f0ff; border-color: #FFD700; transform: translateY(-2px); }
+        .opt-btn.correct { background: linear-gradient(145deg, #2ecc71, #27ae60) !important; color: #fff !important; border-color: #27ae60 !important; }
+        .opt-btn.wrong { background: linear-gradient(145deg, #e74c3c, #c0392b) !important; color: #fff !important; border-color: #c0392b !important; }
+        
+        .feedback-box { 
+            display: none; 
+            padding: 20px; 
+            border-radius: 15px; 
+            font-weight: bold; 
+            font-size: clamp(1rem, 3vw, 1.3rem); 
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        [dir="rtl"] .feedback-box { text-align: right; direction: rtl; }
+        [dir="ltr"] .feedback-box { text-align: left; direction: ltr; }
+        .feedback-box.show { display: block; animation: fadeIn 0.4s; }
+        
+        .next-btn { 
+            display: none; 
+            width: 100%; 
+            background: linear-gradient(45deg, #FFD700, #FFA500); 
+            color: #001133; 
+            padding: 18px; 
+            font-size: 1.3rem; 
+            font-weight: 900; 
+            border: none; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+        }
+
+        .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 5px; font-weight: 900; line-height: 1.1; font-family: 'Arial', sans-serif; color: currentColor; }
+        .frac .num { border-bottom: 2px solid currentColor; padding: 0 4px; }
+        .frac .den { padding: 0 4px; }
+        .math { display: inline-block; direction: ltr !important; unicode-bidi: embed !important; margin: 0 5px; font-weight: 900; font-family: 'Arial', sans-serif; color: currentColor; white-space: nowrap; }
+        .question-box .frac, .question-box .math { color: #FFD700; }
+        
+        .slide-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 3px solid #FFD700;
+            margin: 15px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background-color: #fff;
+            padding: 5px;
+        }
+        
+        /* تنسيقات خاصة لأكواد SVG داخل الأسئلة */
+        .svg-drawing {
+            max-width: 100%;
+            height: auto;
+            background: #fff;
+            border-radius: 10px;
+            margin: 15px auto;
+            display: block;
+            border: 2px solid #FFD700;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .top-bar { padding: 10px; }
+            .back-btn, .score-display { padding: 8px 12px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="soundClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="soundCorrect" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+    <audio id="soundWrong" src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3"></audio>
+
+    <div class="app-container">
+        <button class="lang-toggle" onclick="toggleLanguage()" id="langBtn">English</button>
+
+        <div id="screen-login" class="screen active-screen">
+            <div class="login-box">
+                <div class="login-title">Mathematics<br>MR. Mohamed Elsayed</div>
+                <div class="login-subtitle">📞 01002789996 - 01002006518</div>
+                <input type="password" id="passInput" class="login-input" placeholder="Code...">
+                <br>
+                <button class="btn-main" onclick="checkPassword()" id="ui-login-btn">
+                    <span>ENTER</span>
+                    <span>تسجيل</span>
+                </button>
+                <div id="errorMsg" class="error-msg"></div>
+            </div>
+        </div>
+
+        <div id="screen-intro" class="screen">
+            <div class="video-container">
+                <video id="introVid" src="bm.mp4" controls playsinline></video>
+            </div>
+            <button class="skip-btn btn-main" onclick="goToMenu()" id="ui-skip">تخطي الفيديو ⏭️</button>
+        </div>
+
+        <div id="screen-menu" class="screen">
+            <div class="menu-header">
+                <h2 id="ui-choose">هذا العمل مجاني📚 اختر التدريب 📚 وإبدأ 📚 </h2>
+            </div>
+            <div class="grid-menu" id="menu-grid"></div>
+        </div>
+
+        <div id="screen-quiz" class="screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="goToMenu()" id="ui-back">⬅ عودة</button>
+                <div id="quizTitle" class="score-display">تدريب 1</div>
+                <div class="score-display"><span id="ui-q-word">سؤال:</span> <span id="qCurrent">1</span>/<span id="qTotal">10</span></div>
+            </div>
+            
+            <div id="questionText" class="question-box">Question...</div>
+            <div id="optionsContainer" class="options-grid"></div>
+            <div id="feedbackBox" class="feedback-box"></div>
+            
+            <button id="nextBtn" class="next-btn" onclick="nextQuestion()">السؤال التالي ➡</button>
+        </div>
+    </div>
+
+    <script>
+        const sfxClick = document.getElementById('soundClick');
+        const sfxCorrect = document.getElementById('soundCorrect');
+        const sfxWrong = document.getElementById('soundWrong');
+
+        function playSound(sound) { sound.currentTime = 0; sound.play().catch(e=>{}); }
+        function frac(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+        function math(txt) { return `<span class="math">${txt}</span>`; }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        let currentLang = 'ar'; 
+
+        const uiText = {
+            ar: {
+                title: "رياضيات الصف السادس 🏆", teacher: "الأستاذ /  محمد السيد", phone: "📞 01002789996 - 01002006518",
+                loginBtn: "دخول للتطبيق", errPass: "كلمة المرور خاطئة، حاول مرة أخرى!",
+                ready: "استعد للتميز! 🚀", skip: "تخطي الفيديو ⏭️", choose: "هذا العمل مجاني📚 اختر التدريب 📚 وإبدأ 📚 ",
+                back: "⬅ عودة للقائمة", qWord: "السؤال:", nextBtn: "السؤال التالي ➡", finishBtn: "إنهاء التدريب 🏁",
+                correctMsg: "✅ إجابة ممتازة يا بطل!<br><span style='color:#000;'>الخطوات: ",
+                wrongMsg: "❌ إجابة خاطئة! الصحيحة هي: ", stepsWord: "<br><span style='color:#000;'>الخطوات: ",
+                doneMsg: "🎉 أحسنت! لقد أنهيت هذا التدريب بنجاح.",
+                trainings: ["1 (الكسور)", "2 (المعدل والنسبة)", "3 (الإحداثيات)", "4 (هندسة وقسمة)", "5 (تطبيقات الكسور)", "6 (المسائل اللفظية)", "7 (مساحات مجمعة)", "8 (رسومات وحجوم)", "9 (مراجعة مصورة)"]
+            },
+            en: {
+                title: "Math Grade 6 🏆", teacher: "MR. Mohamed Elsayed", phone: "📞 01002789996 - 01002006518",
+                loginBtn: "Login", errPass: "Incorrect Password! Try again.",
+                ready: "Get Ready to Learn! 🚀", skip: "Skip Video ⏭️", choose: "Choose a Training 📚",
+                back: "⬅ Menu", qWord: "Q:", nextBtn: "Next Question ➡", finishBtn: "Finish 🏁",
+                correctMsg: "✅ Excellent job!<br><span style='color:#000;'>Steps: ",
+                wrongMsg: "❌ Incorrect! The correct answer is: ", stepsWord: "<br><span style='color:#000;'>Steps: ",
+                doneMsg: "🎉 Great job! You have completed this training.",
+                trainings: ["1 (Fractions)", "2 (Ratios & Rates)", "3 (Coordinates)", "4 (Geom & Div)", "5 (Fraction Apps)", "6 (Word Problems)", "7 (Compound Areas)", "8 (Shapes & Vol)", "9 (Visual Review)"]
+            }
+        };
+
+        const training1_data = [
+            { ar: { q: `مقلوب الكسر ${frac('2','5')} هو ........`, opts: [frac('5','2'), "5", frac('1','5'), frac('1','2')], a: frac('5','2'), s: "لإيجاد المقلوب، نجعل البسط مقاماً والمقام بسطاً." }, en: { q: `The reciprocal of the fraction ${frac('2','5')} is ........`, opts: [frac('5','2'), "5", frac('1','5'), frac('1','2')], a: frac('5','2'), s: "To find the reciprocal, flip the numerator and the denominator." } },
+            { ar: { q: `إذا كان 5 هو ${frac('1','7')} عدد ما، فإن هذا العدد هو ........`, opts: ["35", "5", "7", "40"], a: "35", s: `لمعرفة العدد الأصلي نضرب: ${math('5 &times; 7 = 35')}.` }, en: { q: `If 5 is ${frac('1','7')} of a number, then this number is ........`, opts: ["35", "5", "7", "40"], a: "35", s: `Multiply the part by the denominator: ${math('5 &times; 7 = 35')}.` } },
+            { ar: { q: `النموذج الذي يمثل مسألة القسمة: ${math('1 &divide; ' + frac('1','2'))} هو ........`, opts: ["نموذج لـ 1 مقسم لنصفين", "نموذج لـ 2 مقسمة لأرباع", "نموذج لـ 3", "نموذج لـ 1 مقسم لـ 5 أجزاء"], a: "نموذج لـ 1 مقسم لنصفين", s: `${math('1 &divide; ' + frac('1','2') + ' = 1 &times; 2 = 2')}. النموذج يمثل 1 صحيح مقسم إلى جزئين (نصفين).` }, en: { q: `The model representing the division problem: ${math('1 &divide; ' + frac('1','2'))} is ........`, opts: ["Model of 1 split into 2 halves", "Model of 2 split into quarters", "Model of 3 wholes", "Model of 1 split into 5 parts"], a: "Model of 1 split into 2 halves", s: `${math('1 &divide; ' + frac('1','2') + ' = 1 &times; 2 = 2')} (Two halves in one whole).` } },
+            { ar: { q: `خارج قسمة: ${math('2 &divide; ' + frac('3','4'))} هو ........`, opts: [math("2 " + frac('2','3')), "8", "4", math("2 " + frac('3','4'))], a: math("2 " + frac('2','3')), s: `نحول القسمة لضرب ونقلب الكسر: ${math('2 &times; ' + frac('4','3') + ' = ' + frac('8','3') + ' = 2 ' + frac('2','3'))}.` }, en: { q: `The quotient of: ${math('2 &divide; ' + frac('3','4'))} is ........`, opts: [math("2 " + frac('2','3')), "8", "4", math("2 " + frac('3','4'))], a: math("2 " + frac('2','3')), s: `Keep, Change, Flip: ${math('2 &times; ' + frac('4','3') + ' = ' + frac('8','3') + ' = 2 ' + frac('2','3'))}.` } },
+            { ar: { q: `عدد المجموعات المتساوية من ${frac('1','4')} في الكسر ${frac('6','8')} يساوي ........`, opts: ["3", "2", "4", "5"], a: "3", s: `نقسم: ${math(frac('6','8') + ' &divide; ' + frac('1','4') + ' = ' + frac('6','8') + ' &times; ' + frac('4','1') + ' = ' + frac('24','8') + ' = 3')}.` }, en: { q: `The number of equal groups of ${frac('1','4')} in the fraction ${frac('6','8')} is ........`, opts: ["3", "2", "4", "5"], a: "3", s: `Divide: ${math(frac('6','8') + ' &divide; ' + frac('1','4') + ' = ' + frac('6','8') + ' &times; ' + frac('4','1') + ' = ' + frac('24','8') + ' = 3')}.` } },
+            { ar: { q: `أصغر مقام مشترك للكسرين ${frac('1','4')} ، ${frac('2','9')} هو ........`, opts: ["36", "24", "16", "18"], a: "36", s: `المضاعف المشترك الأصغر (م.م.أ) للعددين 4 و 9 هو حاصل ضربهما 36.` }, en: { q: `The lowest common denominator for the fractions ${frac('1','4')} and ${frac('2','9')} is ........`, opts: ["36", "24", "16", "18"], a: "36", s: `The LCM of 4 and 9 is 36 because they share no common factors.` } },
+            { ar: { q: `مقلوب الكسر ${frac('9','18')} «في أبسط صورة» = ........`, opts: ["2", frac('1','9'), frac('1','18'), frac('1','2')], a: "2", s: `نبسط الكسر بالقسمة على 9 ليصبح ${frac('1','2')}، ومقلوبه هو 2.` }, en: { q: `The reciprocal of ${frac('9','18')} in simplest form is ........`, opts: ["2", frac('1','9'), frac('1','18'), frac('1','2')], a: "2", s: `Simplify to get ${frac('1','2')}. The reciprocal of ${frac('1','2')} is 2.` } },
+            { ar: { q: `عملية الضرب ${math('2.3 &times; 1.5')} تكافئ التعبير العددي ........`, opts: [math(frac('15','10') + ' &times; ' + frac('23','10')), math(frac('15','100') + ' &times; ' + frac('23','100')), math(frac('15','100') + ' &times; ' + frac('23','10')), math(frac('15','10') + ' &times; ' + frac('23','100'))], a: math(frac('15','10') + ' &times; ' + frac('23','10')), s: `نحول الكسور العشرية إلى اعتيادية: ${math('2.3 = ' + frac('23','10'))} ، و ${math('1.5 = ' + frac('15','10'))}.` }, en: { q: `The multiplication ${math('2.3 &times; 1.5')} is equivalent to the expression ........`, opts: [math(frac('15','10') + ' &times; ' + frac('23','10')), math(frac('15','100') + ' &times; ' + frac('23','100')), math(frac('15','100') + ' &times; ' + frac('23','10')), math(frac('15','10') + ' &times; ' + frac('23','100'))], a: math(frac('15','10') + ' &times; ' + frac('23','10')), s: `Convert decimals to fractions: 2.3 = 23/10 and 1.5 = 15/10.` } },
+            { ar: { q: `النسبة التالية مباشرة في النمط: ... ، ${frac('6','10')} ، ${frac('3','5')} هي ........`, opts: [frac('9','15'), frac('1','6'), frac('7','15'), frac('1','5')], a: frac('9','15'), s: `النسبة الأساسية هي ${frac('3','5')}. بضرب البسط والمقام في 3 نصل لـ ${frac('9','15')}.` }, en: { q: `The next ratio in the pattern: ... , ${frac('6','10')} , ${frac('3','5')} is ........`, opts: [frac('9','15'), frac('1','6'), frac('7','15'), frac('1','5')], a: frac('9','15'), s: `The base ratio is 3/5. Multiplying numerator and denominator by 3 gives 9/15.` } },
+            { ar: { q: `إذا كانت ${math(frac('A','3') + ' , ' + frac('18','27'))} نسباً متكافئة، فإن قيمة A = ........`, opts: ["2", "4", "8", "9"], a: "2", s: `نبسط الكسر ${frac('18','27')} بالقسمة على 9 ليصبح ${frac('2','3')}. بالمقارنة نجد أن A = 2.` }, en: { q: `If ${math(frac('A','3') + ' and ' + frac('18','27'))} are equivalent ratios, then A = ........`, opts: ["2", "4", "8", "9"], a: "2", s: `Simplify 18/27 by dividing by 9 to get 2/3. Therefore, A = 2.` } },
+            { ar: { q: `من المخطط الشريطي: إذا كان عمر ندى = 10 سنوات (ممثلة بـ 2 مكعب)، فإن عمر منة (الممثلة بـ 3 مكعبات) = ........ سنة.`, opts: ["15", "12", "18", "9"], a: "15", s: `قيمة المكعب الواحد = ${math('10 &divide; 2 = 5')}. إذن عمر منة = ${math('5 &times; 3 = 15')} سنة.` }, en: { q: `From a bar model: If Nada's age is 10 years (represented by 2 blocks), then Menna's age (3 blocks) is ........ years.`, opts: ["15", "12", "18", "9"], a: "15", s: `One block = ${math('10 &divide; 2 = 5')} years. Menna's age = ${math('5 &times; 3 = 15')} years.` } }
+        ];
+
+        const training2_data = [
+            { ar: { q: `من خط الأعداد المزدوج، قيمة X التي تقابل 1 في النسبة ${math('1:40')} تساوي ........`, opts: ["40", "30", "50", "45"], a: "40", s: "النسبة 1 يقابلها 40 مباشرة على خط الأعداد." }, en: { q: `From the double number line, the value of X corresponding to 1 in the ratio ${math('1:40')} is ........`, opts: ["40", "30", "50", "45"], a: "40", s: "The ratio 1 corresponds directly to 40 on the number line." } },
+            { ar: { q: `الجملة التي تعبر عن معدل وحدة فيما يأتي هي ........`, opts: ["ثلاث أقلام لكل تلميذ", "6 قطع حلوى لكل 3 تلاميذ", "6 كم لكل 3 دقائق", "4 أرغفة لكل 4 تلاميذ"], a: "ثلاث أقلام لكل تلميذ", s: "معدل الوحدة يجب أن يكون مقامه (الكمية الثانية) يساوي 1." }, en: { q: `The sentence that expresses a unit rate is ........`, opts: ["3 pens per student", "6 candies per 3 students", "6 km per 3 mins", "4 loaves per 4 students"], a: "3 pens per student", s: "A unit rate must have a denominator (the second quantity) of 1." } },
+            { ar: { q: `معامل التحويل المستخدم للتحويل من سنوات إلى شهور هو ........`, opts: [frac('12 شهر','1 سنة'), frac('1 سنة','10 شهور'), frac('1 سنة','1 شهر'), frac('1 شهر','12 سنة')], a: frac('12 شهر','1 سنة'), s: "المعامل يطابق الحقيقة، فكل 1 سنة = 12 شهر." }, en: { q: `The conversion factor used to convert from years to months is ........`, opts: [frac('12 mo','1 yr'), frac('1 yr','10 mo'), frac('1 yr','1 mo'), frac('1 mo','12 yr')], a: frac('12 mo','1 yr'), s: "There are 12 months in 1 year." } },
+            { ar: { q: `نسبة تقارن بين كميتين متساويتين يعبر عنهما بوحدات مختلفة داخل نظام القياس نفسه تسمى ........`, opts: ["معامل التحويل", "القيمة المكانية", "معدل الوحدة", "النسب المتكافئة"], a: "معامل التحويل", s: "بما أن الكميتين متساويتين، فهذا هو تعريف معامل التحويل." }, en: { q: `A ratio comparing two equal quantities expressed in different units within the same measurement system is called a ........`, opts: ["Conversion factor", "Place value", "Unit rate", "Equivalent ratios"], a: "Conversion factor", s: "Since the two quantities are equal, it's a conversion factor." } },
+            { ar: { q: `${math(frac('7','10') + ' = ........ %')}`, opts: [math("70%"), math("7%"), math("10%"), math("17%")], a: math("70%"), s: `نضرب الكسر في 100: ${math(frac('7','10') + ' &times; 100 = 70%')}.` }, en: { q: `${math(frac('7','10') + ' = ........ %')}`, opts: [math("70%"), math("7%"), math("10%"), math("17%")], a: math("70%"), s: `Multiply by 100: ${math(frac('7','10') + ' &times; 100 = 70%')}.` } },
+            { ar: { q: `${math('65% = ........')} (كسر عشري)`, opts: ["0.65", "0.5", "0.75", "0.85"], a: "0.65", s: `نقسم على 100: ${math('65 &divide; 100 = 0.65')}.` }, en: { q: `${math('65% = ........')} (as a decimal)`, opts: ["0.65", "0.5", "0.75", "0.85"], a: "0.65", s: `Divide by 100: ${math('65 &divide; 100 = 0.65')}.` } },
+            { ar: { q: `فصل به 50 تلميذاً، 10% منهم يحبون السباحة، فإن عددهم = ........ تلميذ.`, opts: ["5", "10", "40", "60"], a: "5", s: `نضرب العدد الكلي في النسبة: ${math('50 &times; ' + frac('10','100') + ' = 5')}.` }, en: { q: `A class has 50 students, 10% of them like swimming. Their number is ........`, opts: ["5", "10", "40", "60"], a: "5", s: `Multiply total by percentage: ${math('50 &times; ' + frac('10','100') + ' = 5')}.` } },
+            { ar: { q: `عدد 18% منه يساوى 36، فإن العدد هو ........`, opts: ["200", "100", "300", "400"], a: "200", s: `نقسم الجزء على النسبة: ${math('36 &divide; ' + frac('18','100') + ' = 36 &times; ' + frac('100','18') + ' = 200')}.` }, en: { q: `A number whose 18% equals 36 is ........`, opts: ["200", "100", "300", "400"], a: "200", s: `Divide the part by the percentage: ${math('36 &divide; ' + frac('18','100') + ' = 36 &times; ' + frac('100','18') + ' = 200')}.` } },
+            { ar: { q: `النسبة المئوية التي تمثل 20 جنيهاً من 400 جنيه هي ........`, opts: [math("5%"), math("10%"), math("15%"), math("20%")], a: math("5%"), s: `${math(frac('20','400') + ' &times; 100 = 5%')}.` }, en: { q: `The percentage representing 20 LE out of 400 LE is ........`, opts: [math("5%"), math("10%"), math("15%"), math("20%")], a: math("5%"), s: `${math(frac('20','400') + ' &times; 100 = 5%')}.` } },
+            { ar: { q: `1% من 200 جنيه = ........ جنيه.`, opts: ["2", "0.02", "0.2", "20"], a: "2", s: `${math('200 &times; ' + frac('1','100') + ' = 2')}.` }, en: { q: `1% of 200 LE = ........ LE.`, opts: ["2", "0.02", "0.2", "20"], a: "2", s: `${math('200 &times; ' + frac('1','100') + ' = 2')}.` } },
+            { ar: { q: `الإحداثي x لنقطة الأصل هو ........`, opts: ["0", math('(0 , 0)'), "1", math('(0 , 1)')], a: "0", s: `نقطة الأصل إحداثياتها (0 , 0) بالتالي الإحداثي x هو 0.` }, en: { q: `The x-coordinate of the origin point is ........`, opts: ["0", math('(0 , 0)'), "1", math('(0 , 1)')], a: "0", s: `The origin is (0 , 0), so the x-coordinate is 0.` } },
+            { ar: { q: `النقطة ........ تقع على محور x.`, opts: [math('(2 , 0)'), math('(2 , 3)'), math('(1 , 1)'), math('(0 , 2)')], a: math('(2 , 0)'), s: `أي نقطة تقع على محور x يجب أن يكون إحداثيها الصادي (y) صفراً.` }, en: { q: `The point ........ lies on the x-axis.`, opts: [math('(2 , 0)'), math('(2 , 3)'), math('(1 , 1)'), math('(0 , 2)')], a: math('(2 , 0)'), s: `A point on the x-axis must have a y-coordinate of 0.` } },
+            { ar: { q: `النقطة ${math('(6 , -5)')} تقع في الربع ........`, opts: ["الرابع", "الأول", "الثاني", "الثالث"], a: "الرابع", s: `الإحداثي x موجب والإحداثي y سالب، وهذا يمثل الربع الرابع.` }, en: { q: `The point ${math('(6 , -5)')} lies in the ........ quadrant.`, opts: ["Fourth", "First", "Second", "Third"], a: "Fourth", s: `The x-coordinate is positive and the y-coordinate is negative (4th quadrant).` } },
+            { ar: { q: `كل مما يلي يقع في الربع الرابع ما عدا ........`, opts: [math('(-1 , -4)'), math('(3 , -7)'), math('(2 , -5)'), math('(6 , -8)')], a: math('(-1 , -4)'), s: `النقطة ${math('(-1 , -4)')} إحداثياتها سالبة معاً، لذا تقع في الربع الثالث.` }, en: { q: `All of the following points lie in the 4th quadrant EXCEPT ........`, opts: [math('(-1 , -4)'), math('(3 , -7)'), math('(2 , -5)'), math('(6 , -8)')], a: math('(-1 , -4)'), s: `The point ${math('(-1 , -4)')} has two negative coordinates, so it's in the 3rd quadrant.` } }
+        ];
+
+        const training3_data = [
+            { ar: { q: `عند انعكاس النقطة ${math('(-4 , 7)')} في محور ${math('x')} ينتج النقطة ........`, opts: [math('(-4 , -7)'), math('(4 , -7)'), math('(-4 , 7)'), math('(4 , 7)')], a: math('(-4 , -7)'), s: `في الانعكاس على محور ${math('x')}، نغير إشارة الإحداثي ${math('y')} فقط.` }, en: { q: `The reflection of the point ${math('(-4 , 7)')} across the x-axis results in ........`, opts: [math('(-4 , -7)'), math('(4 , -7)'), math('(-4 , 7)'), math('(4 , 7)')], a: math('(-4 , -7)'), s: `Change the sign of the y-coordinate.` } },
+            { ar: { q: `عند انعكاس النقطة ........ في محور ${math('x')} ينتج النقطة ${math('(-4 , 7)')}.`, opts: [math('(-4 , -7)'), math('(4 , -7)'), math('(-4 , 7)'), math('(4 , 7)')], a: math('(-4 , -7)'), s: `بما أن الناتج بعد الانعكاس على ${math('x')} هو 7، فالإحداثي ${math('y')} الأصلي كان -7.` }, en: { q: `Reflecting the point ........ across the x-axis results in ${math('(-4 , 7)')}.`, opts: [math('(-4 , -7)'), math('(4 , -7)'), math('(-4 , 7)'), math('(4 , 7)')], a: math('(-4 , -7)'), s: `Since the result y is 7, the original y-coordinate must have been -7.` } },
+            { ar: { q: `إذا كانت النقطة ${math('(S , -3)')} تقع في الربع الثالث، فإن قيمة S الممكنة هي ........`, opts: [math("-5"), "0", "4", "2"], a: math("-5"), s: `الربع الثالث يتطلب أن يكون الإحداثيان سالبين، لذا S يجب أن تكون سالبة.` }, en: { q: `If the point ${math('(S , -3)')} lies in the 3rd quadrant, a possible value for S is ........`, opts: [math("-5"), "0", "4", "2"], a: math("-5"), s: `In the 3rd quadrant, both coordinates are negative.` } },
+            { ar: { q: `النقطة ${math('(4 , 0)')} تقع على محور ${math('x')}. فإن انعكاسها على محور ${math('y')} يقع على ........`, opts: [`محور ${math('x')}`, `محور ${math('y')}`, "الربع الثاني", "الربع الرابع"], a: `محور ${math('x')}`, s: `الانعكاس على ${math('y')} ينتج ${math('(-4 , 0)')}، والتي لا تزال تقع على محور ${math('x')}.` }, en: { q: `The point ${math('(4 , 0)')} lies on the x-axis. Its reflection across the y-axis lies on the ........`, opts: ["x-axis", "y-axis", "2nd quadrant", "4th quadrant"], a: "x-axis", s: `The reflection is (-4, 0), which still has a y-coordinate of 0, so it remains on the x-axis.` } },
+            { ar: { q: `كل مما يلي يقع في الربع الرابع ما عدا ........`, opts: [math('(-2.25 , -2.5)'), math('(2 , -1.5)'), math('(1.5 , -1.5)'), math('(2 , -2.5)')], a: math('(-2.25 , -2.5)'), s: `الربع الرابع إشاراته (+ , -). النقطة ${math('(-2.25 , -2.5)')} إشاراتها (- , -) لذا تقع في الربع الثالث.` }, en: { q: `All of the following points lie in the 4th quadrant EXCEPT ........`, opts: [math('(-2.25 , -2.5)'), math('(2 , -1.5)'), math('(1.5 , -1.5)'), math('(2 , -2.5)')], a: math('(-2.25 , -2.5)'), s: `The 4th quadrant has (+, -). The point (-2.25, -2.5) is (-, -), so it lies in the 3rd quadrant.` } },
+            { ar: { q: `النقطة ........ تقع على محور ${math('x')}.`, opts: [math('(-2.5 , 0)'), math('(0 , -2.5)'), math('(-1.5 , -0.5)'), math('(2 , 1.5)')], a: math('(-2.5 , 0)'), s: `لكي تقع النقطة على محور ${math('x')}، يجب أن يكون الإحداثي ${math('y')} مساوياً لصفر.` }, en: { q: `The point ........ lies on the x-axis.`, opts: [math('(-2.5 , 0)'), math('(0 , -2.5)'), math('(-1.5 , -0.5)'), math('(2 , 1.5)')], a: math('(-2.5 , 0)'), s: `For a point to lie on the x-axis, its y-coordinate must be 0.` } },
+            { ar: { q: `عند انعكاس النقطة ${math('(-1.5 , 2.5)')} في محور ${math('x')} ينتج النقطة ........`, opts: [math('(-1.5 , -2.5)'), math('(1.5 , -2.5)'), math('(-1.5 , 2.5)'), math('(1.5 , 2.5)')], a: math('(-1.5 , -2.5)'), s: `نغير إشارة الإحداثي ${math('y')} فقط لتصبح سالبة.` }, en: { q: `The reflection of the point ${math('(-1.5 , 2.5)')} across the x-axis results in ........`, opts: [math('(-1.5 , -2.5)'), math('(1.5 , -2.5)'), math('(-1.5 , 2.5)'), math('(1.5 , 2.5)')], a: math('(-1.5 , -2.5)'), s: `Reflecting across the x-axis changes the sign of the y-coordinate. So, 2.5 becomes -2.5.` } },
+            { ar: { q: `عند انعكاس النقطة ${math('(' + frac('1','2') + ' , 2' + frac('1','4') + ')') } في محور ${math('x')} ينتج النقطة ........`, opts: [math('(' + frac('1','2') + ' , -2' + frac('1','4') + ')'), math('(' + frac('1','2') + ' , 2' + frac('1','4') + ')'), math('(-' + frac('1','2') + ' , -2' + frac('1','4') + ')'), math('(-' + frac('1','2') + ' , 2' + frac('1','4') + ')')], a: math('(' + frac('1','2') + ' , -2' + frac('1','4') + ')'), s: `الانعكاس على محور ${math('x')} يغير إشارة الإحداثي ${math('y')} من موجب إلى سالب.` }, en: { q: `The reflection of the point ${math('(' + frac('1','2') + ' , 2' + frac('1','4') + ')') } across the x-axis results in ........`, opts: [math('(' + frac('1','2') + ' , -2' + frac('1','4') + ')'), math('(' + frac('1','2') + ' , 2' + frac('1','4') + ')'), math('(-' + frac('1','2') + ' , -2' + frac('1','4') + ')'), math('(-' + frac('1','2') + ' , 2' + frac('1','4') + ')')], a: math('(' + frac('1','2') + ' , -2' + frac('1','4') + ')'), s: `Reflection across the x-axis changes the y-coordinate's sign from positive to negative.` } },
+            { ar: { q: `المسافة بين العددين -4 ، 5 على خط الأعداد = ........ وحدات.`, opts: [math("9"), math("-9"), math("1"), math("-1")], a: math("9"), s: `المسافة = ${math('|5 - (-4)| = 9')}.` }, en: { q: `The distance between -4 and 5 on the number line is ........ units.`, opts: [math("9"), math("-9"), math("1"), math("-1")], a: math("9"), s: `Distance = ${math('|5 - (-4)| = 9')}.` } },
+            { ar: { q: `المسافة بين النقطتين A(-5) و B(-2) على خط الأعداد = ........ وحدات.`, opts: [math("3"), math("7"), math("-7"), math("-3")], a: math("3"), s: `المسافة = ${math('|-2 - (-5)| = 3')}.` }, en: { q: `The distance between points A(-5) and B(-2) on the number line is ........ units.`, opts: [math("3"), math("7"), math("-7"), math("-3")], a: math("3"), s: `Distance = ${math('|-2 - (-5)| = 3')}.` } },
+            { ar: { q: `مجموعة الرؤوس ${math('(3 , 4) , (-3 , 2) , (3 , 2) , (-3 , 4)')} تكون رؤوس ........ واوجد مساحته.`, opts: ["مستطيل ومساحته 12", "مربع ومساحته 16", "شبه منحرف ومساحته 12", "مستطيل ومساحته 8"], a: "مستطيل ومساحته 12", s: `الشكل مستطيل أبعاده 6 و 2. المساحة = ${math('6 &times; 2 = 12')} وحدة مربعة.` }, en: { q: `The set of vertices ${math('(3, 4), (-3, 2), (3, 2), (-3, 4)')} forms a ........ and find its area.`, opts: ["Rectangle, area 12", "Square, area 16", "Trapezoid, area 12", "Rectangle, area 8"], a: "Rectangle, area 12", s: `Rectangle with dimensions 6 and 2. Area = ${math('6 &times; 2 = 12')}.` } },
+            { ar: { q: `النقطة الإضافية لتكوين مستطيل بالنقاط ${math('(3 , -6) , (4 , 1) , (4 , -6)')} هي ........`, opts: [math('(3 , 1)'), math('(1 , -6)'), math('(4 , -6)'), math('(1 , 3)')], a: math('(3 , 1)'), s: `رؤوس المستطيل تشترك في الإحداثيات. نأخذ الإحداثي ${math('x')} المتبقي (3) والإحداثي ${math('y')} المتبقي (1).` }, en: { q: `The additional point needed to form a rectangle using the points ${math('(3, -6), (4, 1), (4, -6)')} is ........`, opts: [math('(3, 1)'), math('(1, -6)'), math('(4, -6)'), math('(1, 3)')], a: math('(3, 1)'), s: `A rectangle's vertices share coordinates. The missing vertex uses the remaining x (3) and the remaining y (1).` } },
+            { ar: { q: `مثلث مساحته 30 سم² وارتفاعه 10 سم . فإن طول قاعدته = ........ سم.`, opts: ["6", "300", "0.3", "150"], a: "6", s: `طول القاعدة = ${frac('المساحة','نصف الارتفاع')} = ${frac('30','5')} = 6 سم.` }, en: { q: `A triangle has an area of 30 cm&sup2; and a height of 10 cm. Its base length = ........ cm.`, opts: ["6", "300", "0.3", "150"], a: "6", s: `Base length = ${frac('Area','Half Height')} = ${frac('30','5')} = 6 cm.` } },
+            { ar: { q: `مساحة المثلث القائم الزاوية = ........`, opts: [math('A = ' + frac('1','2') + ' &times; b &times; h'), math('A = b &times; h'), math('A = 2 &times; b &times; h'), math('A = b &divide; h')], a: math('A = ' + frac('1','2') + ' &times; b &times; h'), s: `مساحة أي مثلث تساوي نصف حاصل ضرب القاعدة في الارتفاع.` }, en: { q: `The area of a right-angled triangle is given by ........`, opts: [math('A = ' + frac('1','2') + ' &times; b &times; h'), math('A = b &times; h'), math('A = 2 &times; b &times; h'), math('A = b &divide; h')], a: math('A = ' + frac('1','2') + ' &times; b &times; h'), s: `The area of any triangle is half the product of its base and corresponding height.` } }
+        ];
+
+        const training4_data = [
+            { ar: { q: `عدد ارتفاعات المثلث القائم الزاوية يساوي ........`, opts: ["3", "1", "2", "0"], a: "3", s: `أي مثلث له 3 ارتفاعات.` }, en: { q: `The number of altitudes in a right-angled triangle equals ........`, opts: ["3", "1", "2", "0"], a: "3", s: `Every triangle has exactly 3 altitudes.` } },
+            { ar: { q: `أي مما يلي يمثل مساحة مثلث؟`, opts: ["28 سم²", "28 سم", "28 سم³", "22.8 سم"], a: "28 سم²", s: `المساحة تُقاس بالوحدات المربعة.` }, en: { q: `Which of the following represents the area of a triangle?`, opts: ["28 cm&sup2;", "28 cm", "28 cm&sup3;", "22.8 cm"], a: "28 cm&sup2;", s: `Area is always measured in square units.` } },
+            { ar: { q: `تتقاطع ارتفاعات المثلث المنفرج الزاوية في نقطة تقع ........ المثلث.`, opts: ["خارج", "حاد", "على", "داخل"], a: "خارج", s: `في المثلث المنفرج، نقطة تقاطع الارتفاعات تقع بالخارج.` }, en: { q: `The altitudes of an obtuse-angled triangle intersect at a single point located ........ the triangle.`, opts: ["Outside", "Acute", "On", "Inside"], a: "Outside", s: `In an obtuse triangle, the orthocenter lies outside the triangle.` } },
+            { ar: { q: `هرم رباعي مساحة قاعدته 30 سم² ومساحة أحد أوجهه 10 سم² فإن مساحة سطحه = ........`, opts: ["70", "40", "55", "100"], a: "70", s: `المساحة الكلية = مساحة القاعدة + (4 × مساحة الوجه) = ${math('30 + (4 &times; 10) = 70')}.` }, en: { q: `A square pyramid has a base area of 30 cm&sup2; and one of its lateral faces has an area of 10 cm&sup2;. Its total surface area = ........`, opts: ["70", "40", "55", "100"], a: "70", s: `Total Area = Base + (4 &times; Face Area) = ${math('30 + (4 &times; 10) = 70')}.` } },
+            { ar: { q: `مجسم يتكون من قاعدتين على شكل مثلث و 3 أوجه مستطيلة يسمى ........`, opts: ["منشور ثلاثي", "هرم رباعي", "مكعب", "متوازي مستطيلات"], a: "منشور ثلاثي", s: `هذا هو تعريف المنشور الثلاثي.` }, en: { q: `A 3D solid consisting of two triangular bases and 3 rectangular faces is called a ........`, opts: ["Triangular prism", "Square pyramid", "Cube", "Cuboid"], a: "Triangular prism", s: `This is the definition of a triangular prism.` } },
+            { ar: { q: `متوازي مستطيلات أبعاده 2 سم ، 5 سم ، 5 سم، يكون حجمه = ........`, opts: ["50", "10", "25", "30"], a: "50", s: `الحجم = الطول × العرض × الارتفاع = ${math('2 &times; 5 &times; 5 = 50')}.` }, en: { q: `A cuboid has dimensions 2 cm, 5 cm, and 5 cm. Its volume = ........`, opts: ["50", "10", "25", "30"], a: "50", s: `Volume = L &times; W &times; H = ${math('2 &times; 5 &times; 5 = 50')}.` } },
+            { ar: { q: `إذا كان حجم متوازي مستطيلات 180 سم³ وارتفاعه 10 سم، فإن مساحة قاعدته = ........`, opts: ["18", "15", "30", "6"], a: "18", s: `مساحة القاعدة = الحجم ÷ الارتفاع = ${math('180 &divide; 10 = 18')}.` }, en: { q: `If the volume of a cuboid is 180 cm&sup3; and its height is 10 cm, then its base area = ........`, opts: ["18", "15", "30", "6"], a: "18", s: `Base Area = Volume &divide; Height = ${math('180 &divide; 10 = 18')}.` } },
+            { ar: { q: `متوازي مستطيلات حجمه 400 سم³، وطول قاعدته 10 سم، وعرضها 5 سم. فإن ارتفاعه = ........`, opts: ["8", "20", "50", "80"], a: "8", s: `الارتفاع = الحجم ÷ مساحة القاعدة = ${math('400 &divide; 50 = 8')}.` }, en: { q: `A cuboid has a volume of 400 cm&sup3;, a base length of 10 cm, and a width of 5 cm. Its height = ........`, opts: ["8", "20", "50", "80"], a: "8", s: `Height = Volume &divide; Base Area = ${math('400 &divide; 50 = 8')}.` } },
+            { ar: { q: `عند مضاعفة عرض متوازي المستطيلات ثلاث مرات، فإن حجمه يتضاعف ........`, opts: ["ثلاث مرات", "مرتان", "ست مرات", "9 مرات"], a: "ثلاث مرات", s: `الحجم يتناسب طردياً مع البُعد الواحد. تضاعف البعد 3 مرات يضاعف الحجم 3 مرات.` }, en: { q: `When the width of a cuboid is tripled, its volume is multiplied by ........`, opts: ["3 times", "2 times", "6 times", "9 times"], a: "3 times", s: `Volume is directly proportional to each dimension.` } },
+            { ar: { q: `متوازي مستطيلات حجمه 50 سم³، فإن حجمه عند مضاعفة بُعدين يساوي ........`, opts: ["200", "50", "100", "150"], a: "200", s: `مضاعفة بُعدين تعني الضرب في (2 × 2 = 4). الحجم الجديد = ${math('50 &times; 4 = 200')}.` }, en: { q: `A cuboid has a volume of 50 cm&sup3;. If two of its dimensions are doubled, its new volume equals ........`, opts: ["200", "50", "100", "150"], a: "200", s: `Doubling two dimensions multiplies volume by 4. New Volume = ${math('50 &times; 4 = 200')}.` } },
+            { ar: { q: `أي مما يلي يمثل مساحة المثلث الذي أمامك (قاعدته 4 سم وارتفاعه 3 سم)؟`, opts: ["6 سم²", "6 سم", "6 سم³", "8.6 سم"], a: "6 سم²", s: `المساحة = ${math(frac('1','2') + ' &times; 4 &times; 3 = 6')} سم².` }, en: { q: `Which represents the area of the given triangle (Base = 4 cm, Height = 3 cm)?`, opts: ["6 cm&sup2;", "6 cm", "6 cm&sup3;", "8.6 cm"], a: "6 cm&sup2;", s: `Area = ${math(frac('1','2') + ' &times; 4 &times; 3 = 6')} cm&sup2;.` } },
+            { ar: { q: `أوجد ناتج قسمة: ${math(frac('3','5') + ' &divide; 2')} = ........`, opts: [frac('3','10'), frac('10','3'), frac('6','5'), frac('1','5')], a: frac('3','10'), s: `ثبت، اضرب، اقلب: ${math(frac('3','5') + ' &times; ' + frac('1','2') + ' = ' + frac('3','10'))}.` }, en: { q: `Find the quotient: ${math(frac('3','5') + ' &divide; 2')} = ........`, opts: [frac('3','10'), frac('10','3'), frac('6','5'), frac('1','5')], a: frac('3','10'), s: `Keep, Change, Flip: ${math(frac('3','5') + ' &times; ' + frac('1','2') + ' = ' + frac('3','10'))}.` } },
+            { ar: { q: `أوجد ناتج قسمة: ${math(frac('2','4') + ' &divide; ' + frac('1','8'))} = ........`, opts: ["4", frac('1','16'), frac('1','4'), "2"], a: "4", s: `ثبت، اضرب، اقلب: ${math(frac('2','4') + ' &times; ' + frac('8','1') + ' = ' + frac('16','4') + ' = 4')}.` }, en: { q: `Find the quotient: ${math(frac('2','4') + ' &divide; ' + frac('1','8'))} = ........`, opts: ["4", frac('1','16'), frac('1','4'), "2"], a: "4", s: `Keep, Change, Flip: ${math(frac('2','4') + ' &times; ' + frac('8','1') + ' = ' + frac('16','4') + ' = 4')}.` } },
+            { ar: { q: `اكتب مسألة الضرب المستخدمة للتأكد من حل المسألة: ${math(frac('5','8') + ' &divide; ' + frac('1','8') + ' = 5')}`, opts: [math('5 &times; ' + frac('1','8') + ' = ' + frac('5','8')), math('5 &times; ' + frac('5','8') + ' = ' + frac('1','8')), math(frac('1','8') + ' &times; ' + frac('5','8') + ' = 5'), math('5 &divide; ' + frac('5','8') + ' = ' + frac('1','8'))], a: math('5 &times; ' + frac('1','8') + ' = ' + frac('5','8')), s: `للتأكد من القسمة، نضرب خارج القسمة (5) في المقسوم عليه (1/8) ليعطي المقسوم (5/8).` }, en: { q: `Which multiplication equation checks the problem ${math(frac('5','8') + ' &divide; ' + frac('1','8') + ' = 5')}?`, opts: [math('5 &times; ' + frac('1','8') + ' = ' + frac('5','8')), math('5 &times; ' + frac('5','8') + ' = ' + frac('1','8')), math(frac('1','8') + ' &times; ' + frac('5','8') + ' = 5'), math('5 &divide; ' + frac('5','8') + ' = ' + frac('1','8'))], a: math('5 &times; ' + frac('1','8') + ' = ' + frac('5','8')), s: `Multiply the quotient (5) by the divisor (1/8) to get the dividend (5/8).` } }
+        ];
+
+        const training5_data = [
+            { ar: { q: `تشارك 4 أصدقاء في ${frac('4','5')} من البيتزا. ما نصيب كل منهم؟`, opts: [frac('1','5'), frac('1','4'), frac('4','5'), frac('1','20')], a: frac('1','5'), s: `نقسم: ${math(frac('4','5') + ' &divide; 4 = ' + frac('4','5') + ' &times; ' + frac('1','4') + ' = ' + frac('1','5'))}.` }, en: { q: `4 friends shared ${frac('4','5')} of a pizza. What is each one's share?`, opts: [frac('1','5'), frac('1','4'), frac('4','5'), frac('1','20')], a: frac('1','5'), s: `Divide: ${math(frac('4','5') + ' &divide; 4 = ' + frac('4','5') + ' &times; ' + frac('1','4') + ' = ' + frac('1','5'))}.` } },
+            { ar: { q: `تتطلب وصفة ${frac('2','3')} كوب من الحليب، ولدى هاجر ${frac('4','9')} كوب. ما الجزء الذي يمكنها تحضيره من الوصفة؟`, opts: [frac('2','3'), frac('4','9'), frac('3','2'), frac('8','27')], a: frac('2','3'), s: `نقسم ما لديها على ما تحتاجه: ${math(frac('4','9') + ' &divide; ' + frac('2','3') + ' = ' + frac('4','9') + ' &times; ' + frac('3','2') + ' = ' + frac('12','18') + ' = ' + frac('2','3'))}.` }, en: { q: `Hager wants to make a recipe that requires ${frac('2','3')} cup of milk. She has ${frac('4','9')} cup. What fraction of the recipe can she make?`, opts: [frac('2','3'), frac('4','9'), frac('3','2'), frac('8','27')], a: frac('2','3'), s: `Divide what she has by what she needs: ${math(frac('4','9') + ' &divide; ' + frac('2','3') + ' = ' + frac('4','9') + ' &times; ' + frac('3','2') + ' = ' + frac('12','18') + ' = ' + frac('2','3'))}.` } },
+            { ar: { q: `أوجد الناتج في أبسط صورة: ${math(frac('3','15') + ' &divide; ' + frac('6','5'))} = ........`, opts: [frac('1','6'), frac('1','5'), frac('1','3'), frac('1','2')], a: frac('1','6'), s: `ثبت، اضرب، اقلب: ${math(frac('3','15') + ' &times; ' + frac('5','6') + ' = ' + frac('15','90') + ' = ' + frac('1','6'))}.` }, en: { q: `Find the result in simplest form: ${math(frac('3','15') + ' &divide; ' + frac('6','5'))} = ........`, opts: [frac('1','6'), frac('1','5'), frac('1','3'), frac('1','2')], a: frac('1','6'), s: `Keep, Change, Flip: ${math(frac('3','15') + ' &times; ' + frac('5','6') + ' = ' + frac('15','90') + ' = ' + frac('1','6'))}.` } },
+            { ar: { q: `أوجد الناتج في أبسط صورة: ${math(frac('9','10') + ' &divide; ' + frac('3','5'))} = ........`, opts: [frac('3','2'), frac('2','3'), frac('1','2'), frac('1','3')], a: frac('3','2'), s: `ثبت، اضرب، اقلب: ${math(frac('9','10') + ' &times; ' + frac('5','3') + ' = ' + frac('45','30') + ' = ' + frac('3','2'))}.` }, en: { q: `Find the result in simplest form: ${math(frac('9','10') + ' &divide; ' + frac('3','5'))} = ........`, opts: [frac('3','2'), frac('2','3'), frac('1','2'), frac('1','3')], a: frac('3','2'), s: `Keep, Change, Flip: ${math(frac('9','10') + ' &times; ' + frac('5','3') + ' = ' + frac('45','30') + ' = ' + frac('3','2'))}.` } },
+            { ar: { q: `أوجد الناتج في أبسط صورة: ${math(frac('3','5') + ' &divide; ' + frac('1','10'))} = ........`, opts: ["6", "3", "5", "10"], a: "6", s: `ثبت، اضرب، اقلب: ${math(frac('3','5') + ' &times; ' + frac('10','1') + ' = ' + frac('30','5') + ' = 6')}.` }, en: { q: `Find the result in simplest form: ${math(frac('3','5') + ' &divide; ' + frac('1','10'))} = ........`, opts: ["6", "3", "5", "10"], a: "6", s: `Keep, Change, Flip: ${math(frac('3','5') + ' &times; ' + frac('10','1') + ' = ' + frac('30','5') + ' = 6')}.` } },
+            { ar: { q: `أوجد قيمة n: ${math('n &times; ' + frac('5','8') + ' = ' + frac('1','16'))}`, opts: [frac('1','10'), frac('1','5'), frac('1','2'), frac('1','8')], a: frac('1','10'), s: `${math('n = ' + frac('1','16') + ' &divide; ' + frac('5','8') + ' = ' + frac('1','16') + ' &times; ' + frac('8','5') + ' = ' + frac('8','80') + ' = ' + frac('1','10'))}.` }, en: { q: `Find the value of n: ${math('n &times; ' + frac('5','8') + ' = ' + frac('1','16'))}`, opts: [frac('1','10'), frac('1','5'), frac('1','2'), frac('1','8')], a: frac('1','10'), s: `${math('n = ' + frac('1','16') + ' &divide; ' + frac('5','8') + ' = ' + frac('1','16') + ' &times; ' + frac('8','5') + ' = ' + frac('8','80') + ' = ' + frac('1','10'))}.` } },
+            { ar: { q: `أوجد قيمة n: ${math(frac('5','6') + ' &times; n = ' + frac('5','12'))}`, opts: [frac('1','2'), frac('1','3'), frac('1','4'), frac('1','5')], a: frac('1','2'), s: `${math('n = ' + frac('5','12') + ' &divide; ' + frac('5','6') + ' = ' + frac('5','12') + ' &times; ' + frac('6','5') + ' = ' + frac('30','60') + ' = ' + frac('1','2'))}.` }, en: { q: `Find the value of n: ${math(frac('5','6') + ' &times; n = ' + frac('5','12'))}`, opts: [frac('1','2'), frac('1','3'), frac('1','4'), frac('1','5')], a: frac('1','2'), s: `${math('n = ' + frac('5','12') + ' &divide; ' + frac('5','6') + ' = ' + frac('5','12') + ' &times; ' + frac('6','5') + ' = ' + frac('30','60') + ' = ' + frac('1','2'))}.` } },
+            { ar: { q: `أوجد ناتج الضرب: ${math('2.31 &times; 0.23')} = ........`, opts: ["0.5313", "5.313", "53.13", "0.05313"], a: "0.5313", s: `نضرب بدون علامات (231 × 23 = 5313) ثم نضع العلامة بعد 4 أرقام.` }, en: { q: `Find the product: ${math('2.31 &times; 0.23')} = ........`, opts: ["0.5313", "5.313", "53.13", "0.05313"], a: "0.5313", s: `Multiply without decimals (231 &times; 23 = 5313). Place decimal after 4 digits.` } },
+            { ar: { q: `أوجد ناتج الضرب: ${math('12 &times; 3.6')} = ........`, opts: ["43.2", "4.32", "432", "0.432"], a: "43.2", s: `نضرب بدون علامات (12 × 36 = 432) ثم نضع العلامة بعد رقم واحد.` }, en: { q: `Find the product: ${math('12 &times; 3.6')} = ........`, opts: ["43.2", "4.32", "432", "0.432"], a: "43.2", s: `Multiply without decimals (12 &times; 36 = 432). Place decimal after 1 digit.` } },
+            { ar: { q: `أوجد ناتج الضرب بتحويلها إلى كسور اعتيادية: ${math('5.3 &times; 4.2')} = ........`, opts: ["22.26", "2.226", "222.6", "0.2226"], a: "22.26", s: `${math(frac('53','10') + ' &times; ' + frac('42','10') + ' = ' + frac('2226','100') + ' = 22.26')}.` }, en: { q: `Find the product by converting to fractions: ${math('5.3 &times; 4.2')} = ........`, opts: ["22.26", "2.226", "222.6", "0.2226"], a: "22.26", s: `${math(frac('53','10') + ' &times; ' + frac('42','10') + ' = ' + frac('2226','100') + ' = 22.26')}.` } },
+            { ar: { q: `أوجد ناتج الضرب بتحويلها إلى كسور اعتيادية: ${math('4.2 &times; 1.8')} = ........`, opts: ["7.56", "0.756", "75.6", "756"], a: "7.56", s: `${math(frac('42','10') + ' &times; ' + frac('18','10') + ' = ' + frac('756','100') + ' = 7.56')}.` }, en: { q: `Find the product by converting to fractions: ${math('4.2 &times; 1.8')} = ........`, opts: ["7.56", "0.756", "75.6", "756"], a: "7.56", s: `${math(frac('42','10') + ' &times; ' + frac('18','10') + ' = ' + frac('756','100') + ' = 7.56')}.` } },
+            { ar: { q: `أوجد ناتج الضرب بتحويلها إلى كسور اعتيادية: ${math('1.7 &times; 0.13')} = ........`, opts: ["0.221", "2.21", "22.1", "0.0221"], a: "0.221", s: `${math(frac('17','10') + ' &times; ' + frac('13','100') + ' = ' + frac('221','1000') + ' = 0.221')}.` }, en: { q: `Find the product by converting to fractions: ${math('1.7 &times; 0.13')} = ........`, opts: ["0.221", "2.21", "22.1", "0.0221"], a: "0.221", s: `${math(frac('17','10') + ' &times; ' + frac('13','100') + ' = ' + frac('221','1000') + ' = 0.221')}.` } },
+            { ar: { q: `أوجد خارج القسمة: ${math('3.2 &divide; 0.32')} = ........`, opts: ["10", "100", "1", "0.1"], a: "10", s: `نضرب الرقمين في 100 للتخلص من العلامات: ${math('320 &divide; 32 = 10')}.` }, en: { q: `Find the quotient: ${math('3.2 &divide; 0.32')} = ........`, opts: ["10", "100", "1", "0.1"], a: "10", s: `Multiply both by 100 to remove decimals: ${math('320 &divide; 32 = 10')}.` } },
+            { ar: { q: `أوجد خارج القسمة: ${math('3.6 &divide; 0.18')} = ........`, opts: ["20", "200", "2", "0.2"], a: "20", s: `نضرب الرقمين في 100 للتخلص من العلامات: ${math('360 &divide; 18 = 20')}.` }, en: { q: `Find the quotient: ${math('3.6 &divide; 0.18')} = ........`, opts: ["20", "200", "2", "0.2"], a: "20", s: `Multiply both by 100 to remove decimals: ${math('360 &divide; 18 = 20')}.` } },
+            { ar: { q: `فصل به 35 ولداً و 15 بنتاً. نسبة عدد الأولاد إلى عدد البنات في أبسط صورة هي ........`, opts: [math("7 : 3"), math("3 : 7"), math("7 : 10"), math("3 : 10")], a: math("7 : 3"), s: `نقسم الرقمين على 5: ${math('35 &divide; 5 = 7')} و ${math('15 &divide; 5 = 3')}. النسبة 7 إلى 3.` }, en: { q: `A class has 35 boys and 15 girls. The ratio of boys to girls in simplest form is ........`, opts: [math("7 : 3"), math("3 : 7"), math("7 : 10"), math("3 : 10")], a: math("7 : 3"), s: `Divide both by 5: ${math('35 &divide; 5 = 7')} and ${math('15 &divide; 5 = 3')}. Ratio is 7 to 3.` } },
+            { ar: { q: `فصل به 35 ولداً و 15 بنتاً. نسبة عدد البنات إلى إجمالي تلاميذ الفصل هي ........`, opts: [math("3 : 10"), math("10 : 3"), math("7 : 10"), math("3 : 7")], a: math("3 : 10"), s: `إجمالي التلاميذ = 50. نسبة 15 إلى 50 بالقسمة على 5 تصبح 3 إلى 10.` }, en: { q: `A class has 35 boys and 15 girls. The ratio of girls to the total number of students is ........`, opts: [math("3 : 10"), math("10 : 3"), math("7 : 10"), math("3 : 7")], a: math("3 : 10"), s: `Total students = 50. Ratio 15 to 50. Divide by 5 to get 3 to 10.` } },
+            { ar: { q: `فصل به 35 ولداً و 15 بنتاً. نسبة عدد الأولاد إلى إجمالي تلاميذ الفصل هي ........`, opts: [math("7 : 10"), math("10 : 7"), math("3 : 10"), math("7 : 3")], a: math("7 : 10"), s: `إجمالي التلاميذ = 50. نسبة 35 إلى 50 بالقسمة على 5 تصبح 7 إلى 10.` }, en: { q: `A class has 35 boys and 15 girls. The ratio of boys to the total number of students is ........`, opts: [math("7 : 10"), math("10 : 7"), math("3 : 10"), math("7 : 3")], a: math("7 : 10"), s: `Total students = 50. Ratio 35 to 50. Divide by 5 to get 7 to 10.` } },
+            { ar: { q: `اكتب النسبة في أبسط صورة: ${frac('9','18')} = ........`, opts: [frac('1','2'), frac('1','3'), frac('1','4'), frac('1','9')], a: frac('1','2'), s: `بقسمة البسط والمقام على 9 نحصل على ${frac('1','2')}.` }, en: { q: `Write the ratio in simplest form: ${frac('9','18')} = ........`, opts: [frac('1','2'), frac('1','3'), frac('1','4'), frac('1','9')], a: frac('1','2'), s: `Divide numerator and denominator by 9 to get ${frac('1','2')}.` } },
+            { ar: { q: `اكتب النسبة في أبسط صورة: ${frac('8','32')} = ........`, opts: [frac('1','4'), frac('1','2'), frac('1','3'), frac('1','8')], a: frac('1','4'), s: `بقسمة البسط والمقام على 8 نحصل على ${frac('1','4')}.` }, en: { q: `Write the ratio in simplest form: ${frac('8','32')} = ........`, opts: [frac('1','4'), frac('1','2'), frac('1','3'), frac('1','8')], a: frac('1','4'), s: `Divide numerator and denominator by 8 to get ${frac('1','4')}.` } },
+            { ar: { q: `اكتب النسبة في أبسط صورة: ${frac('6','18')} = ........`, opts: [frac('1','3'), frac('1','2'), frac('1','4'), frac('1','6')], a: frac('1','3'), s: `بقسمة البسط والمقام على 6 نحصل على ${frac('1','3')}.` }, en: { q: `Write the ratio in simplest form: ${frac('6','18')} = ........`, opts: [frac('1','3'), frac('1','2'), frac('1','4'), frac('1','6')], a: frac('1','3'), s: `Divide numerator and denominator by 6 to get ${frac('1','3')}.` } },
+            { ar: { q: `يحل إبراهيم 4 مسائل في 7 دقائق. ما عدد الدقائق التي يستغرقها لحل 12 مسألة؟`, opts: ["21", "28", "14", "35"], a: "21", s: `${math(frac('4','7') + ' = ' + frac('12','x'))} &rArr; نضرب في 3 &rArr; ${math('x = 7 &times; 3 = 21')} دقيقة.` }, en: { q: `Ibrahim solves 4 problems in 7 minutes. How many minutes will he take to solve 12 problems?`, opts: ["21", "28", "14", "35"], a: "21", s: `${math(frac('4','7') + ' = ' + frac('12','x'))} &rArr; Multiply by 3 &rArr; ${math('x = 7 &times; 3 = 21')} minutes.` } },
+            { ar: { q: `يحل إبراهيم 4 مسائل في 7 دقائق. كم عدد المسائل التي يحلها في 49 دقيقة؟`, opts: ["28", "21", "35", "42"], a: "28", s: `${math(frac('4','7') + ' = ' + frac('x','49'))} &rArr; نضرب في 7 &rArr; ${math('x = 4 &times; 7 = 28')} مسألة.` }, en: { q: `Ibrahim solves 4 problems in 7 minutes. How many problems will he solve in 49 minutes?`, opts: ["28", "21", "35", "42"], a: "28", s: `${math(frac('4','7') + ' = ' + frac('x','49'))} &rArr; Multiply by 7 &rArr; ${math('x = 4 &times; 7 = 28')} problems.` } }
+        ];
+
+        const training6_data = [
+            { ar: { q: `تحتاج سارة إلى 2 كوب دقيق لكل 1 كوب حليب. كم كوب حليب تحتاجه لـ 4 أكواب دقيق، وكم كوب دقيق لـ 3 أكواب حليب؟`, opts: ["2 حليب ، 6 دقيق", "4 حليب ، 3 دقيق", "1 حليب ، 6 دقيق", "2 حليب ، 5 دقيق"], a: "2 حليب ، 6 دقيق", s: `النسبة هي 2 دقيق : 1 حليب. لـ 4 دقيق نحتاج 2 حليب. لـ 3 حليب نحتاج ${math('3 &times; 2 = 6')} دقيق.` }, en: { q: `Sarah needs 2 cups of flour for every 1 cup of milk. How many cups of milk for 4 cups of flour, and flour for 3 cups of milk?`, opts: ["2 milk, 6 flour", "4 milk, 3 flour", "1 milk, 6 flour", "2 milk, 5 flour"], a: "2 milk, 6 flour", s: `Ratio is 2 flour : 1 milk. For 4 flour, milk = 2. For 3 milk, flour = 3 &times; 2 = 6.` } },
+            { ar: { q: `هل النسبتان ${math(frac('7','14'))} و ${math(frac('12','24'))} متكافئتان؟`, opts: ["نعم", "لا", "غير محدد", "مستحيل"], a: "نعم", s: `كلا الكسرين يمكن تبسيطهما إلى ${math(frac('1','2'))}، لذا فهما متكافئتان.` }, en: { q: `Are the ratios ${math(frac('7','14'))} and ${math(frac('12','24'))} equivalent?`, opts: ["Yes", "No", "Undetermined", "Impossible"], a: "Yes", s: `Both fractions simplify to ${math(frac('1','2'))}, so they are equivalent.` } },
+            { ar: { q: `مصنع ينتج 150 قطعة حلوى في الساعة. كم قطعة ينتجها في 8 ساعات؟`, opts: ["1200", "1000", "1500", "800"], a: "1200", s: `نضرب المعدل في الزمن: ${math('150 &times; 8 = 1200')} قطعة.` }, en: { q: `A factory produces 150 candies per hour. How many candies does it produce in 8 hours?`, opts: ["1200", "1000", "1500", "800"], a: "1200", s: `Multiply the rate by time: ${math('150 &times; 8 = 1200')} candies.` } },
+            { ar: { q: `سيارة تقطع 540 كم في 5 ساعات. معدل الوحدة هو ........`, opts: ["108 كم/ساعة", "100 كم/ساعة", "110 كم/ساعة", "105 كم/ساعة"], a: "108 كم/ساعة", s: `نقسم المسافة على الزمن: ${math('540 &divide; 5 = 108')} كم/ساعة.` }, en: { q: `A car travels 540 km in 5 hours. The unit rate is ........`, opts: ["108 km/h", "100 km/h", "110 km/h", "105 km/h"], a: "108 km/h", s: `Divide distance by time: ${math('540 &divide; 5 = 108')} km/h.` } },
+            { ar: { q: `أي العروض أفضل للشراء: 3 ساندوتشات بسعر 90 جنيهاً أم 5 ساندوتشات بسعر 250 جنيهاً؟`, opts: ["3 ساندوتشات بـ 90", "5 ساندوتشات بـ 250", "متساويان", "غير محدد"], a: "3 ساندوتشات بـ 90", s: `المعدل الأول: ${math('90 &divide; 3 = 30')} جنيهاً. الثاني: ${math('250 &divide; 5 = 50')} جنيهاً. الأول أرخص.` }, en: { q: `Which is the better buy: 3 sandwiches for 90 LE or 5 sandwiches for 250 LE?`, opts: ["3 for 90", "5 for 250", "Equal", "Undetermined"], a: "3 for 90", s: `First rate: 30 LE each. Second rate: 50 LE each. The first is cheaper.` } },
+            { ar: { q: `أي العروض أفضل للشراء: 10 كشاكيل بسعر 50 جنيهاً أم 9 كشاكيل بسعر 36 جنيهاً؟`, opts: ["9 كشاكيل بـ 36", "10 كشاكيل بـ 50", "متساويان", "غير محدد"], a: "9 كشاكيل بـ 36", s: `المعدل الأول: ${math('50 &divide; 10 = 5')} جنيهات. الثاني: ${math('36 &divide; 9 = 4')} جنيهات. الثاني أرخص.` }, en: { q: `Which is the better buy: 10 notebooks for 50 LE or 9 notebooks for 36 LE?`, opts: ["9 for 36", "10 for 50", "Equal", "Undetermined"], a: "9 for 36", s: `First rate: 5 LE each. Second rate: 4 LE each. The second is cheaper.` } },
+            { ar: { q: `تستغرق أمل 15.5 دقيقة في عمل بيتزا. هذا الوقت بالثواني = ........`, opts: ["930", "900", "950", "830"], a: "930", s: `نضرب الدقائق في 60: ${math('15.5 &times; 60 = 930')} ثانية.` }, en: { q: `Amal takes 15.5 minutes to make a pizza. This time in seconds is ........`, opts: ["930", "900", "950", "830"], a: "930", s: `Convert minutes to seconds: ${math('15.5 &times; 60 = 930')} seconds.` } },
+            { ar: { q: `طول حازم 1.4 متراً. طوله بالسنتيمترات = ........`, opts: ["140", "14", "1400", "1.4"], a: "140", s: `نضرب الأمتار في 100: ${math('1.4 &times; 100 = 140')} سم.` }, en: { q: `Hazem is 1.4 meters tall. His height in centimeters is ........`, opts: ["140", "14", "1400", "1.4"], a: "140", s: `Convert meters to cm: ${math('1.4 &times; 100 = 140')} cm.` } },
+            { ar: { q: `فصل به 40 تلميذاً، 60% منهم يفضلون كرة القدم. عددهم = ........`, opts: ["24", "20", "26", "30"], a: "24", s: `نضرب العدد الكلي في النسبة: ${math('40 &times; ' + frac('60','100') + ' = 24')} تلميذاً.` }, en: { q: `A class has 40 students, and 60% of them prefer football. Their number is ........`, opts: ["24", "20", "26", "30"], a: "24", s: `Calculate the percentage: ${math('40 &times; ' + frac('60','100') + ' = 24')} students.` } },
+            { ar: { q: `ما قيمة 40% من 300 جنيه؟`, opts: ["120", "100", "140", "150"], a: "120", s: `نحسب النسبة: ${math('300 &times; ' + frac('40','100') + ' = 120')} جنيهاً.` }, en: { q: `What is the value of 40% of 300 LE?`, opts: ["120", "100", "140", "150"], a: "120", s: `Calculate the percentage: ${math('300 &times; ' + frac('40','100') + ' = 120')} LE.` } },
+            { ar: { q: `حصلت فاطمة على 50 درجة من 80 في اختبار. النسبة المئوية لدرجتها هي ........`, opts: [math("62.5%"), math("60%"), math("50%"), math("75%")], a: math("62.5%"), s: `نحسب النسبة: ${math(frac('50','80') + ' &times; 100 = 62.5%')}.` }, en: { q: `Fatima scored 50 out of 80 on a test. Her percentage is ........`, opts: [math("62.5%"), math("60%"), math("50%"), math("75%")], a: math("62.5%"), s: `Calculate percentage: ${math(frac('50','80') + ' &times; 100 = 62.5%')}.` } },
+            { ar: { q: `وزع محمد 30 قطعة كيك، وهذا يمثل 80% من الإجمالي. العدد الكلي لقطع الكيك = ........`, opts: ["37.5", "40", "35", "50"], a: "37.5", s: `نقسم الجزء على النسبة: ${math('30 &divide; ' + frac('80','100') + ' = 30 &times; ' + frac('100','80') + ' = 37.5')} قطعة.` }, en: { q: `Mohamed distributed 30 pieces of cake, representing 80% of the total. The total pieces = ........`, opts: ["37.5", "40", "35", "50"], a: "37.5", s: `Divide part by percentage: ${math('30 &divide; ' + frac('80','100') + ' = 30 &times; ' + frac('100','80') + ' = 37.5')} pieces.` } },
+            { ar: { q: `اكتب النسبة المئوية 27% على صورة كسر عشري:`, opts: ["0.27", "2.7", "0.027", "27.0"], a: "0.27", s: `نقسم على 100: ${math('27 &divide; 100 = 0.27')}.` }, en: { q: `What is 27% written as a decimal?`, opts: ["0.27", "2.7", "0.027", "27.0"], a: "0.27", s: `Divide by 100: ${math('27 &divide; 100 = 0.27')}.` } },
+            { ar: { q: `باستخدام النقاط ${math('A(0, 5)')} و ${math('B(2, 4)')} و ${math('C(4, 2)')}، أي نقطة تقع على محور ${math('y')}؟`, opts: ["A", "B", "C", "لا يوجد"], a: "A", s: `النقطة على محور ${math('y')} يكون إحداثي ${math('x')} لها صفراً. النقطة A تحقق ذلك.` }, en: { q: `Given points ${math('A(0, 5)')}, ${math('B(2, 4)')}, and ${math('C(4, 2)')}, which lies on the y-axis?`, opts: ["A", "B", "C", "None"], a: "A", s: `A point on the y-axis has an x-coordinate of 0. Point A fits this.` } },
+            { ar: { q: `أي نقطتين تمثلان انعكاساً لبعضهما في محور ${math('x')}؟ ${math('A(1.5, 1.5)')}, ${math('B(-1.75, -2.5)')}, ${math('C(3.5, 0)')}, ${math('N(-1.75, 2.5)')}`, opts: ["B و N", "A و C", "A و N", "B و C"], a: "B و N", s: `في الانعكاس على ${math('x')} تتغير إشارة الإحداثي ${math('y')} فقط، وهذا ينطبق على B و N.` }, en: { q: `Which two points are reflections across the x-axis? ${math('A(1.5, 1.5)')}, ${math('B(-1.75, -2.5)')}, ${math('C(3.5, 0)')}, ${math('N(-1.75, 2.5)')}`, opts: ["B and N", "A and C", "A and N", "B and C"], a: "B and N", s: `Reflection across x-axis changes only the y-coordinate sign.` } },
+            { ar: { q: `على خط الأعداد، المسافة بين النقطتين ${math('A(1)')} و ${math('E(4)')} تساوي ........ وحدات.`, opts: ["3", "4", "5", "2"], a: "3", s: `المسافة = ${math('|4 - 1| = 3')}.` }, en: { q: `On a number line, the distance between ${math('A(1)')} and ${math('E(4)')} is ........ units.`, opts: ["3", "4", "5", "2"], a: "3", s: `Distance = ${math('|4 - 1| = 3')}.` } }
+        ];
+
+        const training7_data = [
+            { ar: { q: `إذا كانت رؤوس شكل هي ${math('(-3, -4)')} و ${math('(2, -4)')} و ${math('(2, 0)')} و ${math('(-3, 0)')}، فما اسم الشكل؟`, opts: ["مستطيل", "مربع", "شبه منحرف", "معين"], a: "مستطيل", s: `هذه الرؤوس تشكل مضلعاً رباعياً زواياه قائمة، وطوله 5 وعرضه 4، إذن هو مستطيل.` }, en: { q: `If the vertices of a shape are ${math('(-3, -4)')}, ${math('(2, -4)')}, ${math('(2, 0)')}, and ${math('(-3, 0)')}, what is the shape?`, opts: ["Rectangle", "Square", "Trapezoid", "Rhombus"], a: "Rectangle", s: `These points form a quadrilateral with right angles, length 5, and width 4. It's a rectangle.` } },
+            { ar: { q: `أرض على شكل متوازي أضلاع (قاعدتها 18م، وارتفاعها 12م). بُني بداخلها منزل على شكل معين (طول ضلعه 9م وارتفاعه 8م). ما مساحة الحديقة المتبقية؟`, opts: ["144 م²", "216 م²", "72 م²", "288 م²"], a: "144 م²", s: `مساحة المتوازي = ${math('18 &times; 12 = 216')}. مساحة المعين = ${math('9 &times; 8 = 72')}. المساحة المتبقية = ${math('216 - 72 = 144')} م².` }, en: { q: `A parallelogram land (b=18m, h=12m) has a rhombus-shaped house inside (s=9m, h=8m). What is the area of the remaining garden?`, opts: ["144 m&sup2;", "216 m&sup2;", "72 m&sup2;", "288 m&sup2;"], a: "144 m&sup2;", s: `Para Area = ${math('18 &times; 12 = 216')}. Rhombus Area = ${math('9 &times; 8 = 72')}. Garden = ${math('216 - 72 = 144')} m&sup2;.` } },
+            { ar: { q: `متوازي أضلاع طولا قاعدتيه 16 سم و 12 سم، وارتفاعه الأكبر 6 سم. ما مساحته؟`, opts: ["72 سم²", "96 سم²", "192 سم²", "36 سم²"], a: "72 سم²", s: `الارتفاع الأكبر يقابل القاعدة الصغرى. المساحة = ${math('12 &times; 6 = 72')} سم².` }, en: { q: `A parallelogram has bases 16 cm and 12 cm. Its larger height is 6 cm. What is its area?`, opts: ["72 cm&sup2;", "96 cm&sup2;", "192 cm&sup2;", "36 cm&sup2;"], a: "72 cm&sup2;", s: `Larger height corresponds to smaller base. Area = ${math('12 &times; 6 = 72')} cm&sup2;.` } },
+            { ar: { q: `متوازي أضلاع مساحته 72 سم² وقاعدته الكبرى 16 سم، فإن ارتفاعه الأصغر = ........`, opts: ["4.5 سم", "6 سم", "7.2 سم", "8 سم"], a: "4.5 سم", s: `الارتفاع الأصغر يقابل القاعدة الكبرى. الارتفاع = ${math('72 &divide; 16 = 4.5')} سم.` }, en: { q: `A parallelogram has an area of 72 cm&sup2; and its larger base is 16 cm. Its smaller height = ........`, opts: ["4.5 cm", "6 cm", "7.2 cm", "8 cm"], a: "4.5 cm", s: `Smaller height corresponds to larger base. Height = ${math('72 &divide; 16 = 4.5')} cm.` } },
+            { ar: { q: `مثلث طول قاعدته 4.2 سم وارتفاعه 2.6 سم. مساحته = ........`, opts: ["5.46 سم²", "10.92 سم²", "5.2 سم²", "10.4 سم²"], a: "5.46 سم²", s: `المساحة = ${math(frac('1','2') + ' &times; 4.2 &times; 2.6 = 5.46')} سم².` }, en: { q: `A triangle has a base of 4.2 cm and a height of 2.6 cm. Its area = ........`, opts: ["5.46 cm&sup2;", "10.92 cm&sup2;", "5.2 cm&sup2;", "10.4 cm&sup2;"], a: "5.46 cm&sup2;", s: `Area = ${math(frac('1','2') + ' &times; 4.2 &times; 2.6 = 5.46')} cm&sup2;.` } },
+            { ar: { q: `مثلث مساحته 32 سم² وارتفاعه 8 سم. طول قاعدته = ........`, opts: ["8 سم", "4 سم", "16 سم", "32 سم"], a: "8 سم", s: `طول القاعدة = (المساحة × 2) ÷ الارتفاع = ${math('(32 &times; 2) &divide; 8 = 64 &divide; 8 = 8')} سم.` }, en: { q: `A triangle has an area of 32 cm&sup2; and a height of 8 cm. Its base = ........`, opts: ["8 cm", "4 cm", "16 cm", "32 cm"], a: "8 cm", s: `Base = (Area &times; 2) &divide; Height = ${math('(32 &times; 2) &divide; 8 = 64 &divide; 8 = 8')} cm.` } },
+            { ar: { q: `مثلث طول قاعدته 24 سم وارتفاعه 7 سم. مساحته = ........`, opts: ["84 سم²", "168 سم²", "42 سم²", "15 سم²"], a: "84 سم²", s: `المساحة = ${math(frac('1','2') + ' &times; 24 &times; 7 = 12 &times; 7 = 84')} سم².` }, en: { q: `A triangle has a base of 24 cm and a height of 7 cm. Its area = ........`, opts: ["84 cm&sup2;", "168 cm&sup2;", "42 cm&sup2;", "15 cm&sup2;"], a: "84 cm&sup2;", s: `Area = ${math(frac('1','2') + ' &times; 24 &times; 7 = 12 &times; 7 = 84')} cm&sup2;.` } },
+            { ar: { q: `مثلث نصف طول قاعدته 3 سم، وارتفاعه 8 سم. مساحته = ........`, opts: ["24 سم²", "48 سم²", "12 سم²", "11 سم²"], a: "24 سم²", s: `المساحة = نصف القاعدة × الارتفاع = ${math('3 &times; 8 = 24')} سم².` }, en: { q: `A triangle has half of its base equal to 3 cm, and its height is 8 cm. Its area = ........`, opts: ["24 cm&sup2;", "48 cm&sup2;", "12 cm&sup2;", "11 cm&sup2;"], a: "24 cm&sup2;", s: `Area = Half Base &times; Height = ${math('3 &times; 8 = 24')} cm&sup2;.` } },
+            { ar: { q: `أيهما أصغر في المساحة: مثلث (قاعدته 40، ارتفاعه 20) أم مثلث (قاعدته 38، ارتفاعه 24)؟`, opts: ["الأول (400)", "الثاني (456)", "مساحتان متساويتان", "غير محدد"], a: "الأول (400)", s: `مساحة الأول = 400. مساحة الثاني = 456. الأول أصغر.` }, en: { q: `Which is smaller in area: A triangle (b=40, h=20) or a triangle (b=38, h=24)?`, opts: ["The First (400)", "The Second (456)", "Equal areas", "Undetermined"], a: "The First (400)", s: `First Area = 400. Second Area = 456. The first is smaller.` } },
+            { ar: { q: `مساحة سطح متوازي مستطيلات أبعاده 10 سم، 5 سم، 3 سم = ........`, opts: ["190 سم²", "95 سم²", "150 سم²", "300 سم²"], a: "190 سم²", s: `مساحة السطح = ${math('2 &times; (50 + 30 + 15) = 2 &times; 95 = 190')} سم².` }, en: { q: `The surface area of a cuboid with dimensions 10 cm, 5 cm, and 3 cm = ........`, opts: ["190 cm&sup2;", "95 cm&sup2;", "150 cm&sup2;", "300 cm&sup2;"], a: "190 cm&sup2;", s: `Surface Area = ${math('2 &times; (50 + 30 + 15) = 2 &times; 95 = 190')} cm&sup2;.` } }
+        ];
+
+        const training8_data = [
+            { ar: { q: `احسب مساحة سطح المنشور الثلاثي المقابل:<br><img src="gh.PNG" class="slide-image" alt="Q1">`, opts: ["576 سم²", "480 سم²", "96 سم²", "288 سم²"], a: "576 سم²", s: `مساحة السطح = 2 × مساحة القاعدة + محيط القاعدة × الطول <br> = ${math('(2 &times; 48) + (32 &times; 15) = 96 + 480 = 576')} سم².` }, en: { q: `Calculate the surface area of the Triangular Prism:<br><img src="gh.PNG" class="slide-image" alt="Q1">`, opts: ["576 cm&sup2;", "480 cm&sup2;", "96 cm&sup2;", "288 cm&sup2;"], a: "576 cm&sup2;", s: `Surface Area = 2 &times; Base Area + Base Perimeter &times; length <br> = ${math('(2 &times; 48) + (32 &times; 15) = 96 + 480 = 576')} cm&sup2;.` } },
+            { ar: { q: `احسب مساحة سطح الهرم الرباعي المقابل:<br><img src="u7.PNG" class="slide-image" alt="Q2">`, opts: ["24 سم²", "20 سم²", "14 سم²", "48 سم²"], a: "24 سم²", s: `مساحة السطح = مساحة القاعدة المربعة + 4 × مساحة الوجه المثلث <br> = ${math('4 + (4 &times; 5) = 4 + 20 = 24')} سم².` }, en: { q: `Calculate the surface area of the Square Pyramid:<br><img src="u7.PNG" class="slide-image" alt="Q2">`, opts: ["24 cm&sup2;", "20 cm&sup2;", "14 cm&sup2;", "48 cm&sup2;"], a: "24 cm&sup2;", s: `Surface Area = Square Base Area + 4 &times; Triangular Face Area <br> = ${math('4 + (4 &times; 5) = 4 + 20 = 24')} cm&sup2;.` } },
+            { ar: { q: `متوازي مستطيلات أبعاده الثلاثة هي 6 سم ، 5 سم ، 4 سم. احسب حجمه:`, opts: ["120 سم³", "60 سم³", "30 سم³", "240 سم³"], a: "120 سم³", s: `الحجم = الطول × العرض × الارتفاع = ${math('6 &times; 5 &times; 4 = 120')} سم³.` }, en: { q: `A cuboid has dimensions 6 cm, 5 cm, and 4 cm. Calculate its volume:`, opts: ["120 cm&sup3;", "60 cm&sup3;", "30 cm&sup3;", "240 cm&sup3;"], a: "120 cm&sup3;", s: `Volume = L &times; W &times; H = ${math('6 &times; 5 &times; 4 = 120')} cm&sup3;.` } },
+            { ar: { q: `إذا كان حجم متوازي المستطيلات المقابل هو 350 سم³، أوجد البعد المجهول (الارتفاع):<br><img src="u8.PNG" class="slide-image" alt="Q4">`, opts: ["10 سم", "35 سم", "5 سم", "7 سم"], a: "10 سم", s: `الارتفاع = الحجم ÷ مساحة القاعدة <br> = ${math('350 &divide; (7 &times; 5) = 350 &divide; 35 = 10')} سم.` }, en: { q: `If the volume of the cuboid is 350 cm&sup3;, find the unknown height:<br><img src="u8.PNG" class="slide-image" alt="Q4">`, opts: ["10 cm", "35 cm", "5 cm", "7 cm"], a: "10 cm", s: `Height = Volume &divide; Base Area <br> = ${math('350 &divide; (7 &times; 5) = 350 &divide; 35 = 10')} cm.` } },
+            { ar: { q: `متوازي مستطيلات أبعاده 1 م ، 2 م ، 2.5 م. أوجد حجمه إذا تضاعف طوله فقط:`, opts: ["10 م³", "5 م³", "20 م³", "8 م³"], a: "10 م³", s: `الحجم الأصلي = 5 م³. إذا تضاعف بُعد واحد يتضاعف الحجم مرة واحدة: ${math('5 &times; 2 = 10')} م³.` }, en: { q: `A cuboid has dimensions 1m, 2m, 2.5m. Find its new volume if only its length is doubled:`, opts: ["10 m&sup3;", "5 m&sup3;", "20 m&sup3;", "8 m&sup3;"], a: "10 m&sup3;", s: `Original V = 5 m&sup3;. Doubling one dimension doubles the volume: ${math('5 &times; 2 = 10')} m&sup3;.` } },
+            { ar: { q: `متوازي مستطيلات أبعاده 4 سم ، 1.5 سم ، 5 سم. أوجد حجمه إذا تضاعفت كل من أبعاده الثلاثة:`, opts: ["240 سم³", "30 سم³", "60 سم³", "120 سم³"], a: "240 سم³", s: `الحجم الأصلي = 30. عند مضاعفة الأبعاد الثلاثة، نضرب الحجم في 8 (لأن 2 × 2 × 2 = 8). الحجم الجديد = ${math('30 &times; 8 = 240')} سم³.` }, en: { q: `A cuboid has dimensions 4 cm, 1.5 cm, 5 cm. Find its new volume if all three of its dimensions are doubled:`, opts: ["240 cm&sup3;", "30 cm&sup3;", "60 cm&sup3;", "120 cm&sup3;"], a: "240 cm&sup3;", s: `Original V = 30. Doubling all 3 dimensions multiplies volume by 8. New Volume = ${math('30 &times; 8 = 240')} cm&sup3;.` } },
+            { ar: { q: `<img src="7.PNG" class="slide-image" alt="Q7"><br>في الشكل المقابل ABCD متوازي أضلاع محيطه 32 سم، AD = 12 سم، BE = 15 سم. أوجد طول BN ثم مساحة ABCD:`, opts: ["BN = 5 سم ، المساحة = 60 سم²", "BN = 9 سم ، المساحة = 108 سم²", "BN = 5 سم ، المساحة = 75 سم²", "BN = 4 سم ، المساحة = 48 سم²"], a: "BN = 5 سم ، المساحة = 60 سم²", s: `محيط المتوازي = 2 × (AD + AB) &rArr; ${math('32 = 2 &times; (12 + AB)')} &rArr; AB = 4 سم. <br>BN = (BE &times; AB) &divide; AD = ${math('(15 &times; 4) &divide; 12 = 5')} سم. <br>مساحة ABCD = AD &times; BN = ${math('12 &times; 5 = 60')} سم².` }, en: { q: `<img src="7.PNG" class="slide-image" alt="Q7"><br>In the figure, ABCD is a parallelogram, perimeter=32cm, AD=12cm, BE=15cm. Find BN then area of ABCD:`, opts: ["BN = 5 cm, Area = 60 cm&sup2;", "BN = 9 cm, Area = 108 cm&sup2;", "BN = 5 cm, Area = 75 cm&sup2;", "BN = 4 cm, Area = 48 cm&sup2;"], a: "BN = 5 cm, Area = 60 cm&sup2;", s: `Perimeter = 2 &times; (AD + AB) &rArr; ${math('32 = 2 &times; (12 + AB)')} &rArr; AB = 4 cm. <br>BN = (BE &times; AB) &divide; AD = ${math('(15 &times; 4) &divide; 12 = 5')} cm. <br>Area ABCD = AD &times; BN = ${math('12 &times; 5 = 60')} cm&sup2;.` } },
+            { ar: { q: `<img src="8.PNG" class="slide-image" alt="Q8"><br>في الشكل المقابل ABCD شبه منحرف، AD=15 سم، BC=7 سم، CE=4 سم، DE=3 سم.<br>(1) أوجد مساحة شبه المنحرف ABCD<br>(2) أوجد مساحة الشكل ABCE:`, opts: ["ABCD = 44 سم² ، ABCE = 38 سم²", "ABCD = 44 سم² ، ABCE = 40 سم²", "ABCD = 40 سم² ، ABCE = 34 سم²", "ABCD = 48 سم² ، ABCE = 42 سم²"], a: "ABCD = 44 سم² ، ABCE = 38 سم²", s: `(1) مساحة ABCD = ${math(frac('1','2') + ' &times; (BC + AD) &times; CE = ' + frac('1','2') + ' &times; (7 + 15) &times; 4 = 44')} سم². <br>(2) مساحة مثلث CDE = ${math(frac('1','2') + ' &times; DE &times; CE = ' + frac('1','2') + ' &times; 3 &times; 4 = 6')} سم². <br>مساحة ABCE = مساحة ABCD &minus; مساحة CDE = ${math('44 &minus; 6 = 38')} سم².` }, en: { q: `<img src="8.PNG" class="slide-image" alt="Q8"><br>In the figure, ABCD is a trapezoid, AD=15cm, BC=7cm, CE=4cm, DE=3cm.<br>(1) Find the area of trapezoid ABCD<br>(2) Find the area of shape ABCE:`, opts: ["ABCD = 44 cm² , ABCE = 38 cm²", "ABCD = 44 cm² , ABCE = 40 cm²", "ABCD = 40 cm² , ABCE = 34 cm²", "ABCD = 48 cm² , ABCE = 42 cm²"], a: "ABCD = 44 cm² , ABCE = 38 cm²", s: `(1) Area ABCD = ${math(frac('1','2') + ' &times; (BC + AD) &times; CE = ' + frac('1','2') + ' &times; (7 + 15) &times; 4 = 44')} cm&sup2;. <br>(2) Area of triangle CDE = ${math(frac('1','2') + ' &times; DE &times; CE = ' + frac('1','2') + ' &times; 3 &times; 4 = 6')} cm&sup2;. <br>Area ABCE = Area ABCD &minus; Area CDE = ${math('44 &minus; 6 = 38')} cm&sup2;.` } },
+            { ar: { q: `<img src="9.PNG" class="slide-image" alt="Q9"><br>في الشكل أوجد مساحه سطح المنشور الثلاثي   :`, opts: ["408 سم²", "384 سم²", "438 سم²", "360 سم²"], a: "408 سم²", s: `مساحة القاعدة المثلثية = ${math(frac('1','2') + ' &times; 8 &times; 6 = 24')} سم². <br>محيط القاعدة = ${math('6 + 8 + 10 = 24')} سم. <br>مساحة السطح الكلية = 2 × مساحة القاعدة + محيط القاعدة × الطول <br>= ${math('(2 &times; 24) + (24 &times; 15) = 48 + 360 = 408')} سم².` }, en: { q: `<img src="9.PNG" class="slide-image" alt="Q9"><br>  Find the surface area of a triangular prism:`, opts: ["408 cm&sup2;", "384 cm&sup2;", "438 cm&sup2;", "360 cm&sup2;"], a: "408 cm&sup2;", s: `Triangle Base Area = ${math(frac('1','2') + ' &times; 8 &times; 6 = 24')} cm&sup2;. <br>Triangle Perimeter = ${math('6 + 8 + 10 = 24')} cm. <br>Total Surface Area = 2 &times; Base Area + Perimeter &times; Length <br>= ${math('(2 &times; 24) + (24 &times; 15) = 48 + 360 = 408')} cm&sup2;.` } },
+            { ar: { q: `من الشكل المقابل (متوازي مستطيلات): (1) أوجد طول BC. (2) أوجد مساحة سطحه.<br><img src="g1.png" class="slide-image" alt="Q10">`, opts: ["BC = 6 سم ، مساحته = 280 سم²", "BC = 5 سم ، مساحته = 200 سم²", "BC = 10 سم ، مساحته = 280 سم²", "BC = 6 سم ، مساحته = 300 سم²"], a: "BC = 6 سم ، مساحته = 280 سم²", s: `طول BC = الحجم &divide; (الطول &times; الارتفاع) = ${math('300 &divide; (10 &times; 5) = 6')} سم.<br>مساحة السطح = 2 &times; (الطول&times;العرض + الطول&times;الارتفاع + العرض&times;الارتفاع) = ${math('2 &times; (10 &times; 6 + 10 &times; 5 + 6 &times; 5) = 280')} سم².` }, en: { q: `From the figure (cuboid): (1) Find the length of BC. (2) Find its surface area.<br><img src="g1.png" class="slide-image" alt="Q10">`, opts: ["BC = 6 cm, Area = 280 cm&sup2;", "BC = 5 cm, Area = 200 cm&sup2;", "BC = 10 cm, Area = 280 cm&sup2;", "BC = 6 cm, Area = 300 cm&sup2;"], a: "BC = 6 cm, Area = 280 cm&sup2;", s: `Width BC = Volume &divide; (Length &times; Height) = ${math('300 &divide; (10 &times; 5) = 6')} cm.<br>Surface Area = 2 &times; (L&times;W + L&times;H + W&times;H) = ${math('2 &times; (10 &times; 6 + 10 &times; 5 + 6 &times; 5) = 280')} cm&sup2;.` } },
+            { ar: { q: `<img src="11.PNG" class="slide-image" alt="Q11"><br>أوجد التكلفة الكلية لعمل الأرضية والطلاء:`, opts: ["4440 جنيه", "3440 جنيه", "4400 جنيه", "3000 جنيه"], a: "4440 جنيه", s: `مساحة الأرضية = ${math('6 &times; 6 = 36')} سم². تكلفتها = ${math('36 &times; 40 = 1440')} جنيه.<br>مساحة الأوجه الأربعة = ${math('4 &times; (' + frac('1','2') + ' &times; 6 &times; 5) = 60')} سم². تكلفتها = ${math('60 &times; 50 = 3000')} جنيه.<br>التكلفة الكلية = ${math('1440 + 3000 = 4440')} جنيه.` }, en: { q: `<img src="11.PNG" class="slide-image" alt="Q11"><br>A square pyramid has a base side of 6 cm and a slant height of 5 cm. The cost to cover the floor is 40 LE per square cm, and the cost to paint the faces is 50 LE per square cm. Find the total cost:`, opts: ["4440 LE", "3440 LE", "4400 LE", "3000 LE"], a: "4440 LE", s: `Base Area = ${math('6 &times; 6 = 36')}. Base Cost = ${math('36 &times; 40 = 1440')} LE.<br>Faces Area = ${math('4 &times; (0.5 &times; 6 &times; 5) = 60')}. Faces Cost = ${math('60 &times; 50 = 3000')} LE.<br>Total Cost = ${math('1440 + 3000 = 4440')} LE.` } },
+            { ar: { q: `<img src="12.PNG" class="slide-image" alt="Q12"><br>من الشكل المقابل: أوجد إحداثي النقطتين B و D:`, opts: [`${math('B(2 , -1)')} ، ${math('D(-1 , 3)')}`, `${math('B(3 , -1)')} ، ${math('D(-1 , 2)')}`, `${math('B(-1 , 2)')} ، ${math('D(3 , -1)')}`, `${math('B(2 , 3)')} ، ${math('D(-1 , -1)')}`], a: `${math('B(2 , -1)')} ، ${math('D(-1 , 3)')}`, s: `النقطة B تشترك مع C في الإحداثي x ومع A في الإحداثي y لتصبح ${math('(2 , -1)')}. والنقطة D تشترك مع A في الإحداثي x ومع C في الإحداثي y لتصبح ${math('(-1 , 3)')}.` }, en: { q: `<img src="12.PNG" class="slide-image" alt="Q12"><br>In a coordinate plane, points A = (-1, -1) and C = (2, 3) are two opposite vertices of a rectangle ABCD. Find the coordinates of vertices B and D:`, opts: ["B(2 , -1) , D(-1 , 3)", "B(3 , -1) , D(-1 , 2)", "B(-1 , 2) , D(3 , -1)", "B(2 , 3) , D(-1 , -1)"], a: "B(2 , -1) , D(-1 , 3)", s: `In a rectangle aligned with the axes, B shares the x-coordinate of C and y-coordinate of A: ${math('B(2 , -1)')}. D shares the x-coordinate of A and y-coordinate of C: ${math('D(-1 , 3)')}.` } },
+            { ar: { q: `(1) إذا كان ${math('|x| = 8')} فإن ${math('x + 5 = ....')} ، ${math('....')}<br><img src="g3.PNG" class="slide-image" alt="Q13">`, opts: ["13 ، 3-", "13 ، 3", "13- ، 3", "13 ، 8-"], a: "13 ، 3-", s: `بما أن ${math('|x| = 8')}، إذن قيمة x هي 8 أو -8.<br>إذا كانت x = 8، فإن ${math('8 + 5 = 13')}.<br>إذا كانت x = -8، فإن ${math('-8 + 5 = -3')}.` }, en: { q: `(1) If ${math('|x| = 8')} then ${math('x + 5 = ....')} , ${math('....')}<br><img src="g3.PNG" class="slide-image" alt="Q13">`, opts: ["13 , -3", "13 , 3", "-13 , 3", "13 , -8"], a: "13 , -3", s: `Since ${math('|x| = 8')}, x is 8 or -8.<br>If x = 8, then ${math('8 + 5 = 13')}.<br>If x = -8, then ${math('-8 + 5 = -3')}.` } },
+            { ar: { q: `من الشكل المقابل (مكعب مساحة قاعدته 25 سم²): (1) أوجد طول AB. (2) أوجد حجمه.<br><img src="g2.png" class="slide-image" alt="Q14">`, opts: ["AB = 5 سم ، الحجم = 125 سم³", "AB = 5 سم ، الحجم = 25 سم³", "AB = 6 سم ، الحجم = 216 سم³", "AB = 25 سم ، الحجم = 125 سم³"], a: "AB = 5 سم ، الحجم = 125 سم³", s: `مساحة القاعدة = طول الحرف &times; نفسه. ولأن 5 &times; 5 = 25، إذن طول الحرف AB = 5 سم.<br>الحجم = طول الحرف &times; نفسه &times; نفسه = ${math('5 &times; 5 &times; 5 = 125')} سم³.` }, en: { q: `From the figure (cube with base area 25 cm&sup2;): (1) Find the side length AB. (2) Find its volume.<br><img src="g2.png" class="slide-image" alt="Q14">`, opts: ["AB = 5 cm, V = 125 cm&sup3;", "AB = 5 cm, V = 25 cm&sup3;", "AB = 6 cm, V = 216 cm&sup3;", "AB = 25 cm, V = 125 cm&sup3;"], a: "AB = 5 cm, V = 125 cm&sup3;", s: `Base Area = side &times; side. Since 5 &times; 5 = 25, side AB = 5 cm.<br>Volume = side &times; side &times; side = ${math('5 &times; 5 &times; 5 = 125')} cm&sup3;.` } },
+            { ar: { q: `(2) إذا كان ${math(frac('4','N') + ' = ' + '7 : R')} أكمل الجدول الآتي لإيجاد N و R:<br><img src="g4.PNG" class="slide-image" alt="Q15">`, opts: ["N = 16 ، R = 0.875", "N = 16 ، R = 8.75", "N = 14 ، R = 0.875", "N = 16 ، R = 0.5"], a: "N = 16 ، R = 0.875", s: `التناسب يعني ${math('4 &times; R = 7 &times; N')}.<br>عندما ${math('R = 28')}، فإن ${math('N = (4 &times; 28) &divide; 7 = 16')}.<br>عندما ${math('N = 0.5')}، فإن ${math('R = (7 &times; 0.5) &divide; 4 = 0.875')}.` }, en: { q: `(2) If ${math(frac('4','N') + ' = ' + '7 : R')} complete the table to find N and R:<br><img src="g4.PNG" class="slide-image" alt="Q15">`, opts: ["N = 16 , R = 0.875", "N = 16 , R = 8.75", "N = 14 , R = 0.875", "N = 16 , R = 0.5"], a: "N = 16 , R = 0.875", s: `The ratio means ${math('4 &times; R = 7 &times; N')}.<br>When ${math('R = 28')}, ${math('N = (4 &times; 28) &divide; 7 = 16')}.<br>When ${math('N = 0.5')}, ${math('R = (7 &times; 0.5) &divide; 4 = 0.875')}.` } }
+        ];
+
+        // التدريب 9: 15 سؤال من الصور المرفقة مع أكواد SVG للرسوم الهندسية
+        const training9_data = [
+            { 
+                ar: { 
+                    q: `استخدم خط الأعداد المزدوج المقابل لإيجاد قيمة x و y<br>
+                    <svg class="svg-drawing" viewBox="0 0 450 120">
+                        <line x1="50" y1="40" x2="400" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="400,35 410,40 400,45" fill="#c92a6b"/>
+                        <line x1="50" y1="80" x2="400" y2="80" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="400,75 410,80 400,85" fill="#c92a6b"/>
+                        <line x1="50" y1="30" x2="50" y2="90" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="120" y1="30" x2="120" y2="90" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="190" y1="30" x2="190" y2="90" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="370" y1="30" x2="370" y2="90" stroke="#c92a6b" stroke-width="2"/>
+                        <text x="50" y="25" text-anchor="middle" font-size="14" font-weight="bold">0</text>
+                        <text x="120" y="25" text-anchor="middle" font-size="14" font-weight="bold">60</text>
+                        <text x="190" y="25" text-anchor="middle" font-size="14" font-weight="bold">x</text>
+                        <text x="370" y="25" text-anchor="middle" font-size="14" font-weight="bold">600</text>
+                        <text x="50" y="110" text-anchor="middle" font-size="14" font-weight="bold">0</text>
+                        <text x="120" y="110" text-anchor="middle" font-size="14" font-weight="bold">y</text>
+                        <text x="190" y="110" text-anchor="middle" font-size="14" font-weight="bold">40%</text>
+                        <text x="370" y="110" text-anchor="middle" font-size="14" font-weight="bold">100%</text>
+                    </svg>`, 
+                    opts: ["x = 240 , y = 10", "x = 10 , y = 240", "x = 40 , y = 60", "x = 600 , y = 100"], 
+                    a: "x = 240 , y = 10", 
+                    s: `القيمة 600 تكافئ 100%. إذن كل 1% = 6. بالتالي x المقابلة لـ 40% = 40 &times; 6 = 240. وقيمة y المقابلة لـ 60 هي 60 &divide; 6 = 10%.` 
+                }, 
+                en: { 
+                    q: `Use the opposite double number line to find the value of x and y<br>
+                    <svg class="svg-drawing" viewBox="0 0 450 120">
+                        <line x1="50" y1="40" x2="400" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="400,35 410,40 400,45" fill="#c92a6b"/>
+                        <line x1="50" y1="80" x2="400" y2="80" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="400,75 410,80 400,85" fill="#c92a6b"/>
+                        <line x1="50" y1="30" x2="50" y2="90" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="120" y1="30" x2="120" y2="90" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="190" y1="30" x2="190" y2="90" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="370" y1="30" x2="370" y2="90" stroke="#c92a6b" stroke-width="2"/>
+                        <text x="50" y="25" text-anchor="middle" font-size="14" font-weight="bold">0</text>
+                        <text x="120" y="25" text-anchor="middle" font-size="14" font-weight="bold">60</text>
+                        <text x="190" y="25" text-anchor="middle" font-size="14" font-weight="bold">x</text>
+                        <text x="370" y="25" text-anchor="middle" font-size="14" font-weight="bold">600</text>
+                        <text x="50" y="110" text-anchor="middle" font-size="14" font-weight="bold">0</text>
+                        <text x="120" y="110" text-anchor="middle" font-size="14" font-weight="bold">y</text>
+                        <text x="190" y="110" text-anchor="middle" font-size="14" font-weight="bold">40%</text>
+                        <text x="370" y="110" text-anchor="middle" font-size="14" font-weight="bold">100%</text>
+                    </svg>`, 
+                    opts: ["x = 240 , y = 10", "x = 10 , y = 240", "x = 40 , y = 60", "x = 600 , y = 100"], 
+                    a: "x = 240 , y = 10", 
+                    s: `600 corresponds to 100%. So 1% = 6. x corresponds to 40%, so x = 40 &times; 6 = 240. y corresponds to 60, so y = 60 &divide; 6 = 10%.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `مساحة متوازي الأضلاع المقابل = ........ سم²<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 150" style="max-width: 180px;">
+                        <polygon points="70,30 200,30 160,110 30,110" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="70" y1="30" x2="70" y2="110" stroke="#c92a6b" stroke-width="1.5"/>
+                        <polyline points="70,100 80,100 80,110" fill="none" stroke="#c92a6b" stroke-width="1.5"/>
+                        <text x="95" y="130" text-anchor="middle" font-size="14" font-weight="bold">10 cm</text>
+                        <text x="60" y="75" text-anchor="end" font-size="14" font-weight="bold" transform="rotate(-90 60 75)">4 cm</text>
+                        <text x="185" y="75" text-anchor="start" font-size="14" font-weight="bold" transform="rotate(-60 185 75)">5 cm</text>
+                    </svg>`, 
+                    opts: ["50", "40", "20", "30"], 
+                    a: "40", 
+                    s: `المساحة = طول القاعدة &times; الارتفاع العمودي = ${math('10 &times; 4 = 40')} سم².` 
+                }, 
+                en: { 
+                    q: `The area of the opposite parallelogram = ........ cm²<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 150" style="max-width: 180px;">
+                        <polygon points="70,30 200,30 160,110 30,110" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="70" y1="30" x2="70" y2="110" stroke="#c92a6b" stroke-width="1.5"/>
+                        <polyline points="70,100 80,100 80,110" fill="none" stroke="#c92a6b" stroke-width="1.5"/>
+                        <text x="95" y="130" text-anchor="middle" font-size="14" font-weight="bold">10 cm</text>
+                        <text x="60" y="75" text-anchor="end" font-size="14" font-weight="bold" transform="rotate(-90 60 75)">4 cm</text>
+                        <text x="185" y="75" text-anchor="start" font-size="14" font-weight="bold" transform="rotate(-60 185 75)">5 cm</text>
+                    </svg>`, 
+                    opts: ["50", "40", "20", "30"], 
+                    a: "40", 
+                    s: `Area = base &times; height = ${math('10 &times; 4 = 40')} cm&sup2;.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `مساحة شبه المنحرف المقابل = ........ وحدة مربعة<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 150" style="max-width: 180px;">
+                        <defs>
+                            <pattern id="grid9" width="25" height="25" patternUnits="userSpaceOnUse">
+                                <rect width="25" height="25" fill="none" stroke="#ccc" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="250" height="150" fill="url(#grid9)" />
+                        <polygon points="75,25 175,25 225,125 25,125" fill="none" stroke="#c92a6b" stroke-width="2.5"/>
+                    </svg>`, 
+                    opts: ["12", "24", "32", "16"], 
+                    a: "24", 
+                    s: `بالعد من الشبكة نجد القاعدة العلوية = 4، القاعدة السفلية = 8، الارتفاع = 4. المساحة = ${math(frac('1','2') + ' &times; (4 + 8) &times; 4 = 24')} وحدة مربعة.` 
+                }, 
+                en: { 
+                    q: `The area of the opposite trapezium = ........ square units<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 150" style="max-width: 180px;">
+                        <defs>
+                            <pattern id="grid9" width="25" height="25" patternUnits="userSpaceOnUse">
+                                <rect width="25" height="25" fill="none" stroke="#ccc" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="250" height="150" fill="url(#grid9)" />
+                        <polygon points="75,25 175,25 225,125 25,125" fill="none" stroke="#c92a6b" stroke-width="2.5"/>
+                    </svg>`, 
+                    opts: ["12", "24", "32", "16"], 
+                    a: "24", 
+                    s: `From grid: Top base = 4, Bottom base = 8, Height = 4. Area = ${math(frac('1','2') + ' &times; (4 + 8) &times; 4 = 24')} square units.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `مساحة متوازي الأضلاع المقابل = ........ سم²<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 150" style="max-width: 180px;">
+                        <polygon points="70,30 200,30 160,110 30,110" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="110" y1="30" x2="110" y2="110" stroke="#c92a6b" stroke-width="1.5"/>
+                        <polyline points="110,100 120,100 120,110" fill="none" stroke="#c92a6b" stroke-width="1.5"/>
+                        <text x="135" y="20" text-anchor="middle" font-size="14" font-weight="bold">10 cm</text>
+                        <text x="100" y="75" text-anchor="end" font-size="14" font-weight="bold" transform="rotate(-90 100 75)">5 cm</text>
+                        <text x="185" y="75" text-anchor="start" font-size="14" font-weight="bold" transform="rotate(-60 185 75)">6 cm</text>
+                    </svg>`, 
+                    opts: ["54", "50", "60", "30"], 
+                    a: "50", 
+                    s: `المساحة = طول القاعدة &times; الارتفاع العمودي = ${math('10 &times; 5 = 50')} سم².` 
+                }, 
+                en: { 
+                    q: `The area of the opposite parallelogram = ........ cm²<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 150" style="max-width: 180px;">
+                        <polygon points="70,30 200,30 160,110 30,110" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="110" y1="30" x2="110" y2="110" stroke="#c92a6b" stroke-width="1.5"/>
+                        <polyline points="110,100 120,100 120,110" fill="none" stroke="#c92a6b" stroke-width="1.5"/>
+                        <text x="135" y="20" text-anchor="middle" font-size="14" font-weight="bold">10 cm</text>
+                        <text x="100" y="75" text-anchor="end" font-size="14" font-weight="bold" transform="rotate(-90 100 75)">5 cm</text>
+                        <text x="185" y="75" text-anchor="start" font-size="14" font-weight="bold" transform="rotate(-60 185 75)">6 cm</text>
+                    </svg>`, 
+                    opts: ["54", "50", "60", "30"], 
+                    a: "50", 
+                    s: `Area = base &times; height = ${math('10 &times; 5 = 50')} cm&sup2;.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `أوجد مساحة سطح الشكل المقابل:<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 250">
+                        <rect x="90" y="90" width="70" height="70" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="90,90 160,90 125,30" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="90,160 160,160 125,220" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="90,90 90,160 30,125" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="160,90 160,160 220,125" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="125" y1="30" x2="125" y2="90" stroke="#c92a6b" stroke-width="1.5"/>
+                        <text x="125" y="150" text-anchor="middle" font-size="14" font-weight="bold">3 cm</text>
+                        <text x="135" y="65" text-anchor="start" font-size="14" font-weight="bold">2 cm</text>
+                    </svg>`, 
+                    opts: ["21", "12", "15", "18"], 
+                    a: "21", 
+                    s: `الشكل هرم رباعي. مساحة القاعدة = 3&times;3 = 9. مساحة 4 مثلثات = 4 &times; (0.5 &times; 3 &times; 2) = 12. المساحة الكلية = 9 + 12 = 21 سم².` 
+                }, 
+                en: { 
+                    q: `Find the surface area of the opposite figure:<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 250">
+                        <rect x="90" y="90" width="70" height="70" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="90,90 160,90 125,30" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="90,160 160,160 125,220" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="90,90 90,160 30,125" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <polygon points="160,90 160,160 220,125" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="125" y1="30" x2="125" y2="90" stroke="#c92a6b" stroke-width="1.5"/>
+                        <text x="125" y="150" text-anchor="middle" font-size="14" font-weight="bold">3 cm</text>
+                        <text x="135" y="65" text-anchor="start" font-size="14" font-weight="bold">2 cm</text>
+                    </svg>`, 
+                    opts: ["21", "12", "15", "18"], 
+                    a: "21", 
+                    s: `Square base area = 3&times;3 = 9. Area of 4 triangles = 4 &times; (0.5 &times; 3 &times; 2) = 12. Total Area = 9 + 12 = 21 cm&sup2;.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `النسبة بين طول BD وطول AE هي ........<br>
+                    <svg class="svg-drawing" viewBox="0 0 400 70">
+                        <line x1="30" y1="35" x2="350" y2="35" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="30" y1="30" x2="30" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="110" y1="30" x2="110" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="190" y1="30" x2="190" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="270" y1="30" x2="270" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="350" y1="30" x2="350" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <text x="70" y="38" text-anchor="middle" font-size="16" fill="#c92a6b" font-weight="bold">//</text>
+                        <text x="150" y="38" text-anchor="middle" font-size="16" fill="#c92a6b" font-weight="bold">//</text>
+                        <text x="230" y="38" text-anchor="middle" font-size="16" fill="#c92a6b" font-weight="bold">//</text>
+                        <text x="310" y="38" text-anchor="middle" font-size="16" fill="#c92a6b" font-weight="bold">//</text>
+                        <text x="30" y="60" text-anchor="middle" font-size="16" font-weight="bold">A</text>
+                        <text x="110" y="60" text-anchor="middle" font-size="16" font-weight="bold">B</text>
+                        <text x="190" y="60" text-anchor="middle" font-size="16" font-weight="bold">C</text>
+                        <text x="270" y="60" text-anchor="middle" font-size="16" font-weight="bold">D</text>
+                        <text x="350" y="60" text-anchor="middle" font-size="16" font-weight="bold">E</text>
+                    </svg>`, 
+                    opts: [frac('1','4'), frac('1','2'), frac('2','2'), frac('2','3')], 
+                    a: frac('1','2'), 
+                    s: `القطعة AE تتكون من 4 أجزاء متساوية، والقطعة BD تتكون من جزئين. النسبة = 2 &divide; 4 = ${frac('1','2')}.` 
+                }, 
+                en: { 
+                    q: `The ratio between BD and AE is ........<br>
+                    <svg class="svg-drawing" viewBox="0 0 400 70">
+                        <line x1="30" y1="35" x2="350" y2="35" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="30" y1="30" x2="30" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="110" y1="30" x2="110" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="190" y1="30" x2="190" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="270" y1="30" x2="270" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="350" y1="30" x2="350" y2="40" stroke="#c92a6b" stroke-width="2"/>
+                        <text x="70" y="38" text-anchor="middle" font-size="16" fill="#c92a6b" font-weight="bold">//</text>
+                        <text x="150" y="38" text-anchor="middle" font-size="16" fill="#c92a6b" font-weight="bold">//</text>
+                        <text x="230" y="38" text-anchor="middle" font-size="16" fill="#c92a6b" font-weight="bold">//</text>
+                        <text x="310" y="38" text-anchor="middle" font-size="16" fill="#c92a6b" font-weight="bold">//</text>
+                        <text x="30" y="60" text-anchor="middle" font-size="16" font-weight="bold">A</text>
+                        <text x="110" y="60" text-anchor="middle" font-size="16" font-weight="bold">B</text>
+                        <text x="190" y="60" text-anchor="middle" font-size="16" font-weight="bold">C</text>
+                        <text x="270" y="60" text-anchor="middle" font-size="16" font-weight="bold">D</text>
+                        <text x="350" y="60" text-anchor="middle" font-size="16" font-weight="bold">E</text>
+                    </svg>`, 
+                    opts: [frac('1','4'), frac('1','2'), frac('2','2'), frac('2','3')], 
+                    a: frac('1','2'), 
+                    s: `AE has 4 equal parts. BD has 2 equal parts. The ratio is 2 &divide; 4 = ${frac('1','2')}.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `مساحة المثلث المقابل = ........ سم²<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 150">
+                        <polygon points="30,120 150,120 220,30" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="150" y1="120" x2="220" y2="120" stroke="#c92a6b" stroke-width="1.5" stroke-dasharray="5,3"/>
+                        <line x1="220" y1="30" x2="220" y2="120" stroke="#c92a6b" stroke-width="1.5" stroke-dasharray="5,3"/>
+                        <polyline points="210,120 210,110 220,110" fill="none" stroke="#c92a6b" stroke-width="1.5"/>
+                        <text x="90" y="140" text-anchor="middle" font-size="14" font-weight="bold">6 cm</text>
+                        <text x="235" y="80" text-anchor="start" font-size="14" font-weight="bold" transform="rotate(-90 235 80)">4 cm</text>
+                    </svg>`, 
+                    opts: ["24", "12", "64", "18"], 
+                    a: "12", 
+                    s: `مساحة المثلث = ${math(frac('1','2') + ' &times; 6 &times; 4 = 12')} سم².` 
+                }, 
+                en: { 
+                    q: `The area of the opposite triangle = ........ cm²<br>
+                    <svg class="svg-drawing" viewBox="0 0 250 150">
+                        <polygon points="30,120 150,120 220,30" fill="none" stroke="#c92a6b" stroke-width="2"/>
+                        <line x1="150" y1="120" x2="220" y2="120" stroke="#c92a6b" stroke-width="1.5" stroke-dasharray="5,3"/>
+                        <line x1="220" y1="30" x2="220" y2="120" stroke="#c92a6b" stroke-width="1.5" stroke-dasharray="5,3"/>
+                        <polyline points="210,120 210,110 220,110" fill="none" stroke="#c92a6b" stroke-width="1.5"/>
+                        <text x="90" y="140" text-anchor="middle" font-size="14" font-weight="bold">6 cm</text>
+                        <text x="235" y="80" text-anchor="start" font-size="14" font-weight="bold" transform="rotate(-90 235 80)">4 cm</text>
+                    </svg>`, 
+                    opts: ["24", "12", "64", "18"], 
+                    a: "12", 
+                    s: `Area of triangle = ${math(frac('1','2') + ' &times; 6 &times; 4 = 12')} cm&sup2;.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `إذا كان ${math(frac('4','7'))} يكافئ ${math(frac('x','35'))} ، فإن ${math('x - 3 = ........')}`, 
+                    opts: ["4", "20", "17", "23"], 
+                    a: "17", 
+                    s: `بضرب البسط والمقام في 5 نجد أن x = 20. المقدار ${math('x - 3 = 20 - 3 = 17')}.` 
+                }, 
+                en: { 
+                    q: `If ${math(frac('4','7'))} is equivalent to ${math(frac('x','35'))} , then ${math('x - 3 = ........')}`, 
+                    opts: ["4", "20", "17", "23"], 
+                    a: "17", 
+                    s: `Multiply numerator and denominator by 5 to get x = 20. Then ${math('x - 3 = 20 - 3 = 17')}.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `أوجد نواتج العمليات الآتية بالترتيب: <br>a. ${math(frac('2','7') + ' &times; 5' + frac('1','4'))} <br>b. ${math('5 &divide; 2' + frac('1','2'))} <br>c. إذا كان ${math(frac('x','12') + ' = 36%')} فما قيمة x ؟`, 
+                    opts: [`${frac('3','2')} ، 2 ، 4.32`, `${frac('5','2')} ، 2 ، 3.42`, `${frac('3','2')} ، 3 ، 4.32`, `2 ، 2 ، 4.2`], 
+                    a: `${frac('3','2')} ، 2 ، 4.32`, 
+                    s: `a) ${frac('2','7')} &times; ${frac('21','4')} = ${frac('3','2')}. <br>b) 5 &times; ${frac('2','5')} = 2. <br>c) x = 12 &times; 36 / 100 = 4.32.` 
+                }, 
+                en: { 
+                    q: `Find the results in order: <br>a. ${math(frac('2','7') + ' &times; 5' + frac('1','4'))} <br>b. ${math('5 &divide; 2' + frac('1','2'))} <br>c. If ${math(frac('x','12') + ' = 36%')} then x = ?`, 
+                    opts: [`${frac('3','2')} , 2 , 4.32`, `${frac('5','2')} , 2 , 3.42`, `${frac('3','2')} , 3 , 4.32`, `2 , 2 , 4.2`], 
+                    a: `${frac('3','2')} , 2 , 4.32`, 
+                    s: `a) ${frac('2','7')} &times; ${frac('21','4')} = ${frac('3','2')}. <br>b) 5 &times; ${frac('2','5')} = 2. <br>c) x = 12 &times; 36 / 100 = 4.32.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `${math('1 - 25% = ........ %')}`, 
+                    opts: ["0.25", "75", "0.75", "24"], 
+                    a: "75", 
+                    s: `الواحد الصحيح يكافئ نسبة كاملة 100%. إذن ${math('100% - 25% = 75%')}.` 
+                }, 
+                en: { 
+                    q: `${math('1 - 25% = ........ %')}`, 
+                    opts: ["0.25", "75", "0.75", "24"], 
+                    a: "75", 
+                    s: `One whole is equivalent to 100%. Thus ${math('100% - 25% = 75%')}.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `أوجد قيمة x إذا كان ${math(frac('9','x') + ' = 30%')}`, 
+                    opts: ["30", "10", "27", "90"], 
+                    a: "30", 
+                    s: `النسبة 30% تساوي 3/10. بالتالي ${math(frac('9','x') + ' = ' + frac('3','10'))}. البسط ضُرب في 3، فنضرب المقام في 3: x = 30.` 
+                }, 
+                en: { 
+                    q: `Find the value of x if ${math(frac('9','x') + ' = 30%')}`, 
+                    opts: ["30", "10", "27", "90"], 
+                    a: "30", 
+                    s: `30% is 3/10. So ${math(frac('9','x') + ' = ' + frac('3','10'))}. The numerator was multiplied by 3, so x = 10 &times; 3 = 30.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `عامل يدهن حائط مساحته 36 م² في 3 ساعات، فإن معدل الدهان هو ........ م²/ساعة.`, 
+                    opts: ["6", "7", "8", "12"], 
+                    a: "12", 
+                    s: `المعدل = المساحة &divide; الزمن = ${math('36 &divide; 3 = 12')} م²/ساعة.` 
+                }, 
+                en: { 
+                    q: `A worker paints a wall with an area 36 m² in 3 hours, then the rate of the painting is ........ m²/hour.`, 
+                    opts: ["6", "7", "8", "12"], 
+                    a: "12", 
+                    s: `Rate = Area &divide; Time = ${math('36 &divide; 3 = 12')} m&sup2;/hour.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `من جدول التناسب المقابل، أوجد قيمة x:<br>
+                    <table class="grid" style="margin:auto; background:#fff; color:#000; border-collapse:collapse; width:80%;">
+                        <tr><th style="border:1px solid #c92a6b; padding:8px;">kg</th><td style="border:1px solid #c92a6b; padding:8px;">1</td><td style="border:1px solid #c92a6b; padding:8px;">2</td><td style="border:1px solid #c92a6b; padding:8px;">3</td><td style="border:1px solid #c92a6b; padding:8px;">4</td></tr>
+                        <tr><th style="border:1px solid #c92a6b; padding:8px;">L.E.</th><td style="border:1px solid #c92a6b; padding:8px;">20</td><td style="border:1px solid #c92a6b; padding:8px;">40</td><td style="border:1px solid #c92a6b; padding:8px;">x</td><td style="border:1px solid #c92a6b; padding:8px;">80</td></tr>
+                    </table>`, 
+                    opts: ["50", "60", "80", "100"], 
+                    a: "60", 
+                    s: `سعر الكيلو الواحد = 20 جنيه. السعر x لـ 3 كيلو = ${math('3 &times; 20 = 60')} جنيه.` 
+                }, 
+                en: { 
+                    q: `From the opposite proportion table. Find the value of x:<br>
+                    <table class="grid" style="margin:auto; background:#fff; color:#000; border-collapse:collapse; width:80%;">
+                        <tr><th style="border:1px solid #c92a6b; padding:8px;">kg</th><td style="border:1px solid #c92a6b; padding:8px;">1</td><td style="border:1px solid #c92a6b; padding:8px;">2</td><td style="border:1px solid #c92a6b; padding:8px;">3</td><td style="border:1px solid #c92a6b; padding:8px;">4</td></tr>
+                        <tr><th style="border:1px solid #c92a6b; padding:8px;">L.E.</th><td style="border:1px solid #c92a6b; padding:8px;">20</td><td style="border:1px solid #c92a6b; padding:8px;">40</td><td style="border:1px solid #c92a6b; padding:8px;">x</td><td style="border:1px solid #c92a6b; padding:8px;">80</td></tr>
+                    </table>`, 
+                    opts: ["50", "60", "80", "100"], 
+                    a: "60", 
+                    s: `The price for 1 kg is 20 L.E. The price x for 3 kg = ${math('3 &times; 20 = 60')} L.E.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `${math(frac('7','20') + ' = ........ %')}`, 
+                    opts: ["14", "28", "35", "70"], 
+                    a: "35", 
+                    s: `لجعل المقام 100 نضرب في 5. البسط = 7 &times; 5 = 35. إذن النسبة 35%.` 
+                }, 
+                en: { 
+                    q: `${math(frac('7','20') + ' = ........ %')}`, 
+                    opts: ["14", "28", "35", "70"], 
+                    a: "35", 
+                    s: `To make the denominator 100, multiply by 5. Numerator = 7 &times; 5 = 35. Ratio is 35%.` 
+                } 
+            },
+            { 
+                ar: { 
+                    q: `اختر العلامة المناسبة: ${math('5 &times; ' + frac('4','5') + ' \\ \\? \\ 5 &divide; ' + frac('4','5'))}`, 
+                    opts: ["<", "=", ">", "لا شيء"], 
+                    a: ">", 
+                    s: `الطرف الأيسر = 4. الطرف الأيمن = 5 &times; 5/4 = 25/4 = 6.25. الرقم 4 أصغر من 6.25.` 
+                }, 
+                en: { 
+                    q: `Choose the correct sign: ${math('5 &times; ' + frac('4','5') + ' \\ \\? \\ 5 &divide; ' + frac('4','5'))}`, 
+                    opts: ["<", "=", ">", "nothing"], 
+                    a: "<", 
+                    s: `Left side = 4. Right side = 5 &times; 5/4 = 25/4 = 6.25. 4 is less than 6.25.` 
+                } 
+            }
+        ];
+
+        const allTrainings = {
+            1: training1_data,
+            2: training2_data,
+            3: training3_data,
+            4: training4_data,
+            5: training5_data,
+            6: training6_data,
+            7: training7_data,
+            8: training8_data,
+            9: training9_data
+        };
+
+        let currentTrainingId = 1;
+        let currentQuestionIndex = 0;
+        let questions = [];
+        let lastAnswerState = null; 
+
+        function updateUI() {
+            const ui = uiText[currentLang];
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').innerText = currentLang === 'ar' ? 'English' : 'عربي';
+            
+            document.getElementById('ui-choose').innerText = ui.choose;
+            
+            const menuGrid = document.getElementById('menu-grid');
+            menuGrid.innerHTML = '';
+            for(let i=1; i<=9; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'training-btn';
+                btn.innerText = `${currentLang === 'en' ? 'Training' : 'تدريب'} ${ui.trainings[i-1]}`;
+                btn.onclick = () => startTraining(i);
+                menuGrid.appendChild(btn);
+            }
+
+            document.getElementById('ui-back').innerText = ui.back;
+            document.getElementById('ui-q-word').innerText = ui.qWord;
+            const nxtBtn = document.getElementById('nextBtn');
+            if(nxtBtn) nxtBtn.innerText = currentQuestionIndex === questions.length - 1 ? ui.finishBtn : ui.nextBtn;
+
+            if(document.getElementById('screen-quiz').classList.contains('active-screen') && questions.length > 0) {
+                document.getElementById('quizTitle').innerText = `${currentLang === 'en' ? 'Training' : 'تدريب'} ${currentTrainingId}`;
+                loadQuestion(true); 
+            }
+        }
+
+        function toggleLanguage() {
+            playSound(sfxClick);
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            updateUI();
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
+            document.getElementById(screenId).classList.add('active-screen');
+        }
+
+        function checkPassword() {
+            playSound(sfxClick);
+            if (document.getElementById('passInput').value === "2026") { 
+                document.getElementById('errorMsg').style.display = 'none';
+                showScreen('screen-intro');
+                document.getElementById('introVid').play(); 
+                document.getElementById('introVid').onended = goToMenu; 
+            } else {
+                document.getElementById('errorMsg').innerText = uiText[currentLang].errPass;
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        }
+
+        function goToMenu() {
+            playSound(sfxClick);
+            document.getElementById('introVid').pause(); 
+            showScreen('screen-menu');
+        }
+
+        function startTraining(id) {
+            playSound(sfxClick);
+            currentTrainingId = id;
+            questions = allTrainings[id] || [];
+            currentQuestionIndex = 0;
+            
+            document.getElementById('quizTitle').innerText = `${currentLang === 'en' ? 'Training' : 'تدريب'} ${id}`;
+            document.getElementById('qTotal').innerText = questions.length;
+            
+            if(questions.length > 0) { showScreen('screen-quiz'); loadQuestion(); } 
+            else { alert(currentLang === 'ar' ? "قريباً سيتم إضافة أسئلة هذا التدريب!" : "Questions for this training will be added soon!"); }
+        }
+
+        function loadQuestion(keepFeedback = false) {
+            const qData = questions[currentQuestionIndex][currentLang];
+            document.getElementById('qCurrent').innerText = currentQuestionIndex + 1;
+            document.getElementById('questionText').innerHTML = qData.q;
+            
+            const optsContainer = document.getElementById('optionsContainer');
+            optsContainer.innerHTML = '';
+            
+            let shuffledOpts = shuffleArray([...qData.opts]);
+            
+            shuffledOpts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerHTML = opt;
+                btn.onclick = () => checkAnswer(btn, opt, qData.a, qData.s);
+                optsContainer.appendChild(btn);
+            });
+
+            if(!keepFeedback) {
+                lastAnswerState = null; 
+                document.getElementById('feedbackBox').className = 'feedback-box';
+                document.getElementById('nextBtn').style.display = 'none';
+            } else {
+                reRenderFeedback(); 
+            }
+            document.getElementById('nextBtn').innerText = currentQuestionIndex === questions.length - 1 ? uiText[currentLang].finishBtn : uiText[currentLang].nextBtn;
+        }
+
+        function checkAnswer(btn, selected, correct, steps) {
+            document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+            const fbBox = document.getElementById('feedbackBox');
+            fbBox.classList.add('show');
+            const ui = uiText[currentLang];
+            const isCorrect = selected === correct;
+            lastAnswerState = { isCorrect, qIndex: currentQuestionIndex }; 
+
+            if (isCorrect) {
+                playSound(sfxCorrect);
+                btn.classList.add('correct');
+                fbBox.style.backgroundColor = '#d4edda'; fbBox.style.color = '#155724';
+                fbBox.innerHTML = `${ui.correctMsg}<b>${steps}</b></span>`;
+            } else {
+                playSound(sfxWrong);
+                btn.classList.add('wrong');
+                document.querySelectorAll('.opt-btn').forEach(b => { if(b.innerHTML === correct) b.classList.add('correct'); });
+                fbBox.style.backgroundColor = '#f8d7da'; fbBox.style.color = '#721c24';
+                fbBox.innerHTML = `${ui.wrongMsg}<b>${correct}</b>${ui.stepsWord}<b>${steps}</b></span>`;
+            }
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function reRenderFeedback() {
+            if (!lastAnswerState) return;
+            const fbBox = document.getElementById('feedbackBox');
+            if (!fbBox.classList.contains('show')) return;
+            const ui = uiText[currentLang];
+            const qData = questions[lastAnswerState.qIndex][currentLang];
+            if (lastAnswerState.isCorrect) {
+                fbBox.style.backgroundColor = '#d4edda'; fbBox.style.color = '#155724';
+                fbBox.innerHTML = `${ui.correctMsg}<b>${qData.s}</b></span>`;
+            } else {
+                fbBox.style.backgroundColor = '#f8d7da'; fbBox.style.color = '#721c24';
+                fbBox.innerHTML = `${ui.wrongMsg}<b>${qData.a}</b>${ui.stepsWord}<b>${qData.s}</b></span>`;
+            }
+        }
+
+        function nextQuestion() {
+            playSound(sfxClick);
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('questionText').innerHTML = uiText[currentLang].doneMsg;
+                document.getElementById('optionsContainer').innerHTML = '';
+                document.getElementById('feedbackBox').className = 'feedback-box';
+                document.getElementById('nextBtn').style.display = 'none';
+                document.querySelector('.svg-container')?.remove();
+            }
+        }
+
+        window.onload = updateUI;
+    </script>
+</body>
+</html>
