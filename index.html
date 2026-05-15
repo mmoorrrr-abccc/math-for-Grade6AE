@@ -17,7 +17,7 @@
         }
 
         .app-container {
-            width: 100%; 
+            width:90%; 
             height: 100vh;
             background: rgba(0, 17, 51, 0.95);
             color: #fff; 
@@ -39,7 +39,7 @@
 
         .screen { 
             display: none; 
-            width: 100%; 
+            width: 90%; 
             height: 100vh;
             animation: fadeIn 0.5s ease-in-out; 
             flex: 1; 
@@ -49,7 +49,7 @@
 
         /* ================= شاشة الدخول ================= */
         #screen-login {
-            background: url('mr.PNG') center center / cover no-repeat;
+            background: url('mr.PNG') top center / cover no-repeat;
             position: relative;
             justify-content: flex-end;
             align-items: center;
@@ -60,7 +60,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(to top, rgba(0,17,51,0.95) 0%, rgba(0,17,51,0.7) 40%, transparent100%);
+            background: linear-gradient(to top, rgba(0,17,51,0.98) 0%, rgba(0,17,51,0.4) 30%, transparent 100%);
             z-index: 1;
         }
 
@@ -69,24 +69,14 @@
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width:400px;
+            max-width: 400px;
             padding: 30px 20px;
-        }
-        
-        .login-title {
-            color: #00ff88;
-            font-size: clamp(1.5rem, 5vw, 2.5rem);
-            font-weight: 900;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-            direction: ltr;
-        }
-        
-        .login-subtitle {
-            color: #FFD700;
-            font-size: clamp(1rem, 3vw, 1.5rem);
-            font-weight: 700;
-            margin-bottom: 25px;
+            background: rgba(0, 17, 51, 0.85);
+            border: 2px solid #FFD700;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            backdrop-filter: blur(15px);
+            margin-bottom: 20px;
         }
         
         .login-input { 
@@ -97,11 +87,10 @@
             text-align: center; 
             border: 3px solid #00ff88; 
             border-radius: 50px; 
-            margin-bottom: 20px;
-            background: rgba(0,0,0,0.6); 
+            margin-bottom: 25px;
+            background: rgba(0,0,0,0.8); 
             color: #fff; 
             font-weight: bold;
-            backdrop-filter: blur(10px);
         }
         .login-input::placeholder { color: rgba(255,255,255,0.6); }
         .login-input:focus { outline: none; box-shadow: 0 0 20px rgba(0,255,136,0.6); border-color: #FFD700; }
@@ -116,13 +105,27 @@
             border-radius: 50px; 
             cursor: pointer;
             transition: all 0.3s; 
-            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
             display: inline-flex;
             align-items: center;
             gap: 10px;
         }
-        .btn-main:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(255,215,0,0.7); }
-        .btn-main:active { transform: scale(0.95); }
+
+        /* زر الدخول 3D */
+        #ui-login-btn {
+            background: linear-gradient(to bottom, #FFDF00, #FFA500);
+            border: 1px solid #b37400;
+            box-shadow: 0 8px 0 #cc8400, 0 15px 20px rgba(0,0,0,0.6);
+            transform: translateY(0);
+            text-transform: uppercase;
+        }
+        #ui-login-btn:hover { 
+            background: linear-gradient(to bottom, #FFE533, #FFB733);
+        }
+        #ui-login-btn:active { 
+            box-shadow: 0 0 0 #cc8400, 0 5px 10px rgba(0,0,0,0.6);
+            transform: translateY(8px); 
+        }
+
         .error-msg { color: #ff4444; font-weight: bold; margin-top: 15px; display: none; font-size: 1.1rem; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 10px; }
 
         /* ================= شاشة الفيديو ================= */
@@ -154,6 +157,7 @@
             z-index: 100;
             background: rgba(0,0,0,0.7);
             backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
         }
 
         /* ================= القائمة ================= */
@@ -352,9 +356,7 @@
 
         <div id="screen-login" class="screen active-screen">
             <div class="login-box">
-                <div class="login-title">Mathematics<br>MR. Mohamed Elsayed</div>
-                <div class="login-subtitle">📞 01002789996 - 01002006518</div>
-                <input type="password" id="passInput" class="login-input" placeholder="Code...">
+                <input type="password" id="passInput" class="login-input" placeholder="...Code">
                 <br>
                 <button class="btn-main" onclick="checkPassword()" id="ui-login-btn">
                     <span>ENTER</span>
@@ -575,7 +577,7 @@
             { ar: { q: `(2) إذا كان ${math(frac('4','N') + ' = ' + '7 : R')} أكمل الجدول الآتي لإيجاد N و R:<br><img src="g4.PNG" class="slide-image" alt="Q15">`, opts: ["N = 16 ، R = 0.875", "N = 16 ، R = 8.75", "N = 14 ، R = 0.875", "N = 16 ، R = 0.5"], a: "N = 16 ، R = 0.875", s: `التناسب يعني ${math('4 &times; R = 7 &times; N')}.<br>عندما ${math('R = 28')}، فإن ${math('N = (4 &times; 28) &divide; 7 = 16')}.<br>عندما ${math('N = 0.5')}، فإن ${math('R = (7 &times; 0.5) &divide; 4 = 0.875')}.` }, en: { q: `(2) If ${math(frac('4','N') + ' = ' + '7 : R')} complete the table to find N and R:<br><img src="g4.PNG" class="slide-image" alt="Q15">`, opts: ["N = 16 , R = 0.875", "N = 16 , R = 8.75", "N = 14 , R = 0.875", "N = 16 , R = 0.5"], a: "N = 16 , R = 0.875", s: `The ratio means ${math('4 &times; R = 7 &times; N')}.<br>When ${math('R = 28')}, ${math('N = (4 &times; 28) &divide; 7 = 16')}.<br>When ${math('N = 0.5')}, ${math('R = (7 &times; 0.5) &divide; 4 = 0.875')}.` } }
         ];
 
-        // التدريب 9: 15 سؤال من الصور المرفقة مع أكواد SVG للرسوم الهندسية
+        // التدريب 9: 18 سؤال (تم دمج جميع الأسئلة المطلوبة)
         const training9_data = [
             { 
                 ar: { 
@@ -950,6 +952,48 @@
                     a: "<", 
                     s: `Left side = 4. Right side = 5 &times; 5/4 = 25/4 = 6.25. 4 is less than 6.25.` 
                 } 
+            },
+            {
+                ar: {
+                    q: `علبة على شكل متوازي مستطيلات بدون غطاء قاعدتها أبعادها 6 سم و 4 سم وارتفاعها 5 سم. أوجد أولاً حجمها، ثانياً مساحتها السطحية:`,
+                    opts: ["الحجم 120 سم³ ، المساحة 124 سم²", "الحجم 120 سم³ ، المساحة 148 سم²", "الحجم 100 سم³ ، المساحة 124 سم²", "الحجم 120 سم³ ، المساحة 100 سم²"],
+                    a: "الحجم 120 سم³ ، المساحة 124 سم²",
+                    s: `الحجم لا يتأثر بالغطاء = الطول &times; العرض &times; الارتفاع = 6 &times; 4 &times; 5 = 120 سم³.<br>المساحة السطحية بدون غطاء = المساحة الجانبية + مساحة قاعدة واحدة فقط (5 أوجه بدلاً من 6).<br>المساحة = 2 &times; (الطول &times; الارتفاع + العرض &times; الارتفاع) + (الطول &times; العرض) = 2 &times; (6&times;5 + 4&times;5) + (6&times;4) = 2 &times; (30 + 20) + 24 = 100 + 24 = 124 سم².`
+                },
+                en: {
+                    q: `A box in the shape of a cuboid without a lid has base dimensions 6 cm and 4 cm, and a height of 5 cm. Find first its volume, second its surface area:`,
+                    opts: ["V = 120 cm&sup3; , Area = 124 cm&sup2;", "V = 120 cm&sup3; , Area = 148 cm&sup2;", "V = 100 cm&sup3; , Area = 124 cm&sup2;", "V = 120 cm&sup3; , Area = 100 cm&sup2;"],
+                    a: "V = 120 cm&sup3; , Area = 124 cm&sup2;",
+                    s: `Volume is not affected by the lid = L &times; W &times; H = 6 &times; 4 &times; 5 = 120 cm&sup3;.<br>Surface Area without lid = Lateral Area + Area of ONE base (5 faces instead of 6).<br>Area = 2 &times; (L&times;H + W&times;H) + (L&times;W) = 2 &times; (6&times;5 + 4&times;5) + (6&times;4) = 2 &times; (30 + 20) + 24 = 100 + 24 = 124 cm&sup2;.`
+                }
+            },
+            {
+                ar: {
+                    q: `تتقاطع ارتفاعات المثلث الحاد الزوايا في نقطة تقع ......... المثلث.`,
+                    opts: ["داخل", "خارج", "على", "عند الرأس"],
+                    a: "داخل",
+                    s: `في المثلث الحاد الزوايا، تتقاطع جميع الارتفاعات الثلاثة في نقطة واحدة تقع داخل المثلث.`
+                },
+                en: {
+                    q: `The altitudes of an acute-angled triangle intersect at a point located ......... the triangle.`,
+                    opts: ["Inside", "Outside", "On", "At the vertex"],
+                    a: "Inside",
+                    s: `In an acute triangle, all three altitudes intersect at a single point located inside the triangle.`
+                }
+            },
+            {
+                ar: {
+                    q: `تتقاطع ارتفاعات المثلث القائم الزاوية في نقطة تقع .........`,
+                    opts: ["عند رأس الزاوية القائمة", "داخل المثلث", "خارج المثلث", "في منتصف الوتر"],
+                    a: "عند رأس الزاوية القائمة",
+                    s: `في المثلث القائم الزاوية، ضلعي القائمة يمثلان ارتفاعين، وهما يتقاطعان مع الارتفاع الثالث عند رأس الزاوية القائمة.`
+                },
+                en: {
+                    q: `The altitudes of a right-angled triangle intersect at a point located .........`,
+                    opts: ["At the right-angled vertex", "Inside the triangle", "Outside the triangle", "At the midpoint of the hypotenuse"],
+                    a: "At the right-angled vertex",
+                    s: `In a right triangle, the two legs represent two of the altitudes, and they intersect with the third altitude at the vertex of the right angle.`
+                }
             }
         ];
 
