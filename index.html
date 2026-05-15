@@ -17,7 +17,7 @@
         }
 
         .app-container {
-            width:90%; 
+            width: 100%; 
             height: 100vh;
             background: rgba(0, 17, 51, 0.95);
             color: #fff; 
@@ -39,7 +39,7 @@
 
         .screen { 
             display: none; 
-            width: 90%; 
+            width: 100%; 
             height: 100vh;
             animation: fadeIn 0.5s ease-in-out; 
             flex: 1; 
@@ -49,7 +49,9 @@
 
         /* ================= شاشة الدخول ================= */
         #screen-login {
-            background: url('mr.PNG') top center / cover no-repeat;
+            background: url('mr.png') center center no-repeat;
+            background-size: 100% 100%;
+            background-color: #000;
             position: relative;
             justify-content: flex-end;
             align-items: center;
@@ -60,7 +62,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(to top, rgba(0,17,51,0.98) 0%, rgba(0,17,51,0.4) 30%, transparent 100%);
+            background: linear-gradient(to top, rgba(0,17,51,0.95) 0%, rgba(0,17,51,0.6) 35%, transparent 100%);
             z-index: 1;
         }
 
@@ -71,12 +73,6 @@
             width: 100%;
             max-width: 400px;
             padding: 30px 20px;
-            background: rgba(0, 17, 51, 0.85);
-            border: 2px solid #FFD700;
-            border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
-            backdrop-filter: blur(15px);
-            margin-bottom: 20px;
         }
         
         .login-input { 
@@ -87,10 +83,11 @@
             text-align: center; 
             border: 3px solid #00ff88; 
             border-radius: 50px; 
-            margin-bottom: 25px;
-            background: rgba(0,0,0,0.8); 
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.6); 
             color: #fff; 
             font-weight: bold;
+            backdrop-filter: blur(10px);
         }
         .login-input::placeholder { color: rgba(255,255,255,0.6); }
         .login-input:focus { outline: none; box-shadow: 0 0 20px rgba(0,255,136,0.6); border-color: #FFD700; }
@@ -105,27 +102,13 @@
             border-radius: 50px; 
             cursor: pointer;
             transition: all 0.3s; 
+            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
             display: inline-flex;
             align-items: center;
             gap: 10px;
         }
-
-        /* زر الدخول 3D */
-        #ui-login-btn {
-            background: linear-gradient(to bottom, #FFDF00, #FFA500);
-            border: 1px solid #b37400;
-            box-shadow: 0 8px 0 #cc8400, 0 15px 20px rgba(0,0,0,0.6);
-            transform: translateY(0);
-            text-transform: uppercase;
-        }
-        #ui-login-btn:hover { 
-            background: linear-gradient(to bottom, #FFE533, #FFB733);
-        }
-        #ui-login-btn:active { 
-            box-shadow: 0 0 0 #cc8400, 0 5px 10px rgba(0,0,0,0.6);
-            transform: translateY(8px); 
-        }
-
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(255,215,0,0.7); }
+        .btn-main:active { transform: scale(0.95); }
         .error-msg { color: #ff4444; font-weight: bold; margin-top: 15px; display: none; font-size: 1.1rem; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 10px; }
 
         /* ================= شاشة الفيديو ================= */
@@ -157,7 +140,6 @@
             z-index: 100;
             background: rgba(0,0,0,0.7);
             backdrop-filter: blur(10px);
-            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
         }
 
         /* ================= القائمة ================= */
@@ -356,7 +338,7 @@
 
         <div id="screen-login" class="screen active-screen">
             <div class="login-box">
-                <input type="password" id="passInput" class="login-input" placeholder="...Code">
+                <input type="password" id="passInput" class="login-input" placeholder="Code...">
                 <br>
                 <button class="btn-main" onclick="checkPassword()" id="ui-login-btn">
                     <span>ENTER</span>
@@ -577,7 +559,7 @@
             { ar: { q: `(2) إذا كان ${math(frac('4','N') + ' = ' + '7 : R')} أكمل الجدول الآتي لإيجاد N و R:<br><img src="g4.PNG" class="slide-image" alt="Q15">`, opts: ["N = 16 ، R = 0.875", "N = 16 ، R = 8.75", "N = 14 ، R = 0.875", "N = 16 ، R = 0.5"], a: "N = 16 ، R = 0.875", s: `التناسب يعني ${math('4 &times; R = 7 &times; N')}.<br>عندما ${math('R = 28')}، فإن ${math('N = (4 &times; 28) &divide; 7 = 16')}.<br>عندما ${math('N = 0.5')}، فإن ${math('R = (7 &times; 0.5) &divide; 4 = 0.875')}.` }, en: { q: `(2) If ${math(frac('4','N') + ' = ' + '7 : R')} complete the table to find N and R:<br><img src="g4.PNG" class="slide-image" alt="Q15">`, opts: ["N = 16 , R = 0.875", "N = 16 , R = 8.75", "N = 14 , R = 0.875", "N = 16 , R = 0.5"], a: "N = 16 , R = 0.875", s: `The ratio means ${math('4 &times; R = 7 &times; N')}.<br>When ${math('R = 28')}, ${math('N = (4 &times; 28) &divide; 7 = 16')}.<br>When ${math('N = 0.5')}, ${math('R = (7 &times; 0.5) &divide; 4 = 0.875')}.` } }
         ];
 
-        // التدريب 9: 18 سؤال (تم دمج جميع الأسئلة المطلوبة)
+        // التدريب 9: 18 سؤال (تم إضافة الأسئلة الثلاثة المطلوبة في نهاية التدريب)
         const training9_data = [
             { 
                 ar: { 
